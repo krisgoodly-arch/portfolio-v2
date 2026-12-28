@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Станислав Мышкин — Сайты под ключ, Telegram-боты и автоматизация</title>
+<style>
+:root{--bg:#FBFBF8;--card:#fff;--soft:#F2F2EE;--dark:#111318;--dark2:#1A1D25;--ink:#0E1014;--muted:#6B7280;--lime:#D8FF48;--border:#E2E2DC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,251,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:13px}
+.navpills{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:860px){.navpills{display:none}}
+.pill{border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;border:none;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.16s}
+.pill:hover{filter:brightness(.96)}
+.pill.lime{background:var(--lime);color:var(--ink)}
+.pill.dark{background:var(--ink);color:#fff}
+.pill.white{background:#fff;border:1px solid var(--border);color:var(--ink)}
+.hero{padding:64px 0 48px;text-align:center}
+.avail{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--border);font-size:12px;font-weight:600;margin-bottom:22px}
+.avail i{width:8px;height:8px;border-radius:50%;background:#10B981}
+h1{font-size:clamp(34px,5.2vw,66px);line-height:1.02;letter-spacing:-.04em;font-weight:600;max-width:1050px;margin:0 auto 18px}
+.sub{color:var(--muted);font-size:18px;margin-bottom:28px}
+.ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;gap:36px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.stats strong{font-size:21px;letter-spacing:-.02em}
+.stats span{font-size:13px;color:var(--muted);margin-left:6px}
+.sec{padding:64px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.sec h2{font-size:clamp(28px,3.8vw,46px);letter-spacing:-.035em;font-weight:600}
+.filters{display:flex;gap:6px;flex-wrap:wrap;background:var(--soft);padding:6px;border-radius:999px}
+.filters button{border:none;background:transparent;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer}
+.filters button.active{background:var(--ink);color:#fff}
+.case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media(max-width:860px){.case-grid{grid-template-columns:1fr}}
+.case.flag{grid-column:1/-1}
+.case-vis{border-radius:24px;padding:30px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--border);text-decoration:none;color:inherit;transition:.2s}
+.case-vis:hover{transform:translateY(-3px)}
+.case-vis.dk{background:var(--dark);color:#fff;border-color:var(--dark)}
+.case-vis.lm{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.case-vis.lt{background:#EFEFEB}
+.case-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.case-cap h3{font-size:19px;letter-spacing:-.02em}
+.case-cap p{font-size:13px;color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--soft)}
+.dark-band{background:var(--dark);color:#fff;padding:80px 0;margin-top:32px}
+.srow{display:grid;grid-template-columns:56px 1.2fr 1.6fr auto auto;gap:20px;align-items:center;padding:24px 0;border-top:1px solid #2A2E38}
+.srow:last-child{border-bottom:1px solid #2A2E38}
+@media(max-width:860px){.srow{grid-template-columns:1fr}}
+.inc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+@media(max-width:860px){.inc-grid{grid-template-columns:1fr 1fr}}
+.inc{background:var(--dark2);border:1px solid #2A2E38;border-radius:14px;padding:16px}
+.inc strong{color:var(--lime);font-size:13px;display:block;margin-bottom:4px}
+.inc span{color:#9CA3AF;font-size:12px}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+@media(max-width:860px){.cmp{grid-template-columns:1fr}}
+.cc{background:var(--soft);border:1px solid var(--border);border-radius:24px;padding:26px}
+.cc.best{background:var(--dark);color:#fff;border:2px solid var(--lime)}
+.faq-item{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px 24px;margin-bottom:10px}
+.faq-item strong{display:block;font-size:16px;margin-bottom:6px}
+.faq-item p{font-size:14px;color:var(--muted)}
+.cta-card{background:var(--dark);color:#fff;border-radius:28px;padding:64px 28px;text-align:center;margin:24px 0 36px}
+footer{padding-bottom:40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#"><div class="av">СМ</div><div><div style="font-weight:700;font-size:15px">станислав мышкин</div><div style="font-size:12px;color:var(--muted)">/ сайты · боты · ai</div></div></a>
+  <div class="navpills">
+    <a class="pill" href="#cases">кейсы</a>
+    <a class="pill" href="#services">услуги</a>
+    <a class="pill" href="#compare">выгода</a>
+    <a class="pill" href="#faq">вопросы</a>
+    <a class="pill" href="#contacts">контакты</a>
+  </div>
+  <a class="pill lime" href="https://t.me/not_tattoo" target="_blank">обсудить проект⁺</a>
+</div></header>
+
+<section class="hero wrap">
+  <div class="avail"><i></i>свободен для новых проектов · 2026</div>
+  <h1>сайты под ключ, telegram-боты и автоматизация для бизнеса</h1>
+  <p class="sub">для компаний / стартапов / e-commerce / экспертов</p>
+  <div class="ctas">
+    <a class="pill lime" href="https://t.me/not_tattoo" target="_blank">написать в telegram⁺</a>
+    <a class="pill dark" href="#cases">смотреть 7 живых кейсов ↓</a>
+  </div>
+  <div class="stats">
+    <div><strong>5–14 дн.</strong><span>запуск под ключ</span></div>
+    <div><strong>2 круга</strong><span>правок + баги 0 ₽</span></div>
+    <div><strong>100%</strong><span>исходники у вас</span></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="cases">
+  <div class="sec-head">
+    <div><h2>избранные живые кейсы</h2><p style="color:var(--muted)">нажмите на любой кейс — откроется рабочее интерактивное демо</p></div>
+    <div class="filters" id="filters">
+      <button class="active" data-f="all">все (7)</button>
+      <button data-f="site">сайты</button>
+      <button data-f="b2b">b2b и crm</button>
+      <button data-f="bot">telegram и ai</button>
+    </div>
+  </div>
+  <div class="case-grid" id="caseGrid"></div>
+</section>
+
+<section class="dark-band" id="services"><div class="wrap">
+  <h2 style="margin-bottom:8px">услуги и стоимость</h2>
+  <p style="color:#9CA3AF;margin-bottom:32px">фиксированный объём, понятные сроки и передача исходного кода</p>
+  <div class="srow"><span style="color:var(--lime);font-weight:700">001</span><strong style="font-size:22px">лендинг под ключ</strong><span style="color:#9CA3AF;font-size:14px">1 стр. до 8 блоков, адаптив, форма на почту, SEO (title/description/H1/alt/sitemap.xml)</span><strong style="color:var(--lime)">от 15 600 ₽ · 7 дн.</strong><a class="pill lime" href="https://t.me/not_tattoo" target="_blank">обсудить⁺</a></div>
+  <div class="srow"><span style="color:var(--lime);font-weight:700">002</span><strong style="font-size:22px">веб-дашборд аналитики</strong><span style="color:#9CA3AF;font-size:14px">до 3 стр., KPI-карточки, графики, таблицы, 1 БД PostgreSQL, 2 роли, Docker</span><strong style="color:var(--lime)">от 19 500 ₽ · 7 дн.</strong><a class="pill lime" href="https://t.me/not_tattoo" target="_blank">обсудить⁺</a></div>
+  <div class="srow"><span style="color:var(--lime);font-weight:700">003</span><strong style="font-size:22px">telegram-бот для заявок</strong><span style="color:#9CA3AF;font-size:14px">до 8 команд, сценарий диалога, 1 форма, БД, выгрузка CSV, уведомления</span><strong style="color:var(--lime)">от 8 450 ₽ · 5 дн.</strong><a class="pill lime" href="https://t.me/not_tattoo" target="_blank">обсудить⁺</a></div>
+  <div class="srow"><span style="color:var(--lime);font-weight:700">004</span><strong style="font-size:22px">rag-ассистент / автоматизация</strong><span style="color:#9CA3AF;font-size:14px">до 50 документов, FastAPI + pgvector, веб-чат с источниками, Docker Compose</span><strong style="color:var(--lime)">от 16 900 ₽ · 7 дн.</strong><a class="pill lime" href="https://t.me/not_tattoo" target="_blank">обсудить⁺</a></div>
+  <div class="inc-grid">
+    <div class="inc"><strong>✓ https и адаптив</strong><span>корректно от 360px до 1920px</span></div>
+    <div class="inc"><strong>✓ заявки + telegram</strong><span>мгновенные уведомления о лидах</span></div>
+    <div class="inc"><strong>✓ seo + geo база</strong><span>title, description, H1, alt, sitemap</span></div>
+    <div class="inc"><strong>✓ 152-фз плашки</strong><span>cookie-баннер и согласие на ПДн</span></div>
+  </div>
+</div></section>
+
+<section class="sec wrap" id="compare">
+  <h2>одна сделка вместо переплат агентству</h2>
+  <div class="cmp">
+    <div class="cc"><span class="tag">самостоятельно</span><h3 style="margin:12px 0 6px">делать самому</h3><strong style="font-size:24px">0 ₽ + время</strong><p style="color:var(--muted);font-size:13px;margin-top:10px">— 3–6 недель вечерами<br>— сложно с SEO, SSL и аналитикой<br>— нет интеграций с ботом и CRM</p></div>
+    <div class="cc"><span class="tag">веб-агентство</span><h3 style="margin:12px 0 6px">классическая студия</h3><strong style="font-size:24px">50–200 тыс. ₽</strong><p style="color:var(--muted);font-size:13px;margin-top:10px">— 3–8 недель<br>— доплаты за домен, хостинг и правки<br>— общение через менеджеров</p></div>
+    <div class="cc best"><span class="pill lime" style="padding:5px 12px;font-size:11px">оптимальный выбор⁺</span><h3 style="margin:12px 0 6px">напрямую со мной</h3><strong style="font-size:24px;color:var(--lime)">от 8 450 ₽ · 5–10 дн.</strong><p style="color:#E5E7EB;font-size:13px;margin-top:10px">✓ фиксированная смета — цена не растёт<br>✓ HTTPS, адаптив, SEO и 152-ФЗ включены<br>✓ исходники у вас + 2 круга правок</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="faq">
+  <h2 style="margin-bottom:20px">частые вопросы</h2>
+  <div class="faq-item"><strong>Не вырастет ли цена в процессе работы?</strong><p>Нет. До старта фиксируем точный объём (количество блоков, страниц, команд), стоимость и срок.</p></div>
+  <div class="faq-item"><strong>Смогу ли я сам менять тексты, цены и фото?</strong><p>Да. Вы получаете удобную админку / проект и короткую инструкцию по редактированию без программиста.</p></div>
+  <div class="faq-item"><strong>Кто оплачивает домен, хостинг и сервер?</strong><p>Вы оформляете и оплачиваете их напрямую на своё имя — все права остаются у вас. Помогу выбрать тариф и всё настрою.</p></div>
+  <div class="faq-item"><strong>Что с 152-ФЗ, cookie-баннером и согласием на ПДн?</strong><p>Подключаю cookie-баннер с равнозначными кнопками, чекбокс согласия в формах и ссылку на политику конфиденциальности.</p></div>
+  <div class="faq-item"><strong>Сколько правок входит и что если найдётся ошибка?</strong><p>Ошибки исправляю бесплатно и без ограничений. Изменения по пожеланиям — 2 круга (до 5 замечаний в каждом).</p></div>
+</section>
+
+<section class="wrap" id="contacts">
+  <div class="cta-card">
+    <h2 style="font-size:clamp(28px,4vw,50px);margin-bottom:10px">давайте обсудим вашу задачу</h2>
+    <p style="color:#9CA3AF;margin-bottom:24px">напишите в удобный канал — пришлю оценку сроков, стоимости и короткую идею решения</p>
+    <div class="ctas">
+      <a class="pill lime" href="https://t.me/not_tattoo" target="_blank">telegram · @not_tattoo⁺</a>
+      <a class="pill dark" style="border:1px solid #2A2E38" href="https://www.fl.ru/users/weslimshady/" target="_blank">написать на fl.ru⁺</a>
+      <a class="pill white" href="mailto:kris.goodly@gmail.com">kris.goodly@gmail.com</a>
+    </div>
+  </div>
+  <footer><span>© 2026 станислав мышкин · сайты под ключ, telegram-боты, автоматизация</span><span>telegram: @not_tattoo</span></footer>
+</section>
+
+<script>
+const cases=[
+  {f:'site',flag:true,img:'assets/smile_pro.jpg',title:'Клиника «Улыбка ПРО» — стоматология с калькулятором и 152-ФЗ',sub:'светлый мед-дизайн, фото клиники, donut-инфографика и квиз-расчёт',tags:['сайт под ключ','фото + svg','152-фз'],url:'demos/smile_pro.html',kicker:'Флагман · Медицина →'},
+  {f:'site',img:'assets/remstroy.jpg',title:'РемСтрой 360 — ремонт квартир с калькулятором сметы',sub:'тёплый сканди-стиль, фото интерьера и разбивка бюджета по статьям',tags:['архитектура','смета'],url:'demos/remstroy.html',kicker:'Живое демо →'},
+  {f:'site',img:'assets/autoleader.jpg',title:'АвтоЛидер СТО — подбор ТО и онлайн-запись в бокс',sub:'тёмный авто-премиум, радиальные датчики и выбор времени в боксе',tags:['автосервис','датчики'],url:'demos/autoleader.html',kicker:'Живое демо →'},
+  {f:'b2b',img:'assets/promsnab.jpg',title:'ПромСнаб Опт — B2B-каталог и расчёт оптового КП',sub:'тёмно-синий корпоративный стиль, шкала скидок −8/−12/−15% и PDF КП',tags:['b2b-портал','скидки'],url:'demos/promsnab.html',kicker:'Живое демо →'},
+  {f:'site',img:'assets/hinkali.jpg',title:'Хинкали & Тесто — ресторан с меню и доставкой',sub:'тёплый гастро-дизайн, фуд-фото и шкала бесплатной доставки',tags:['ресторан','корзина'],url:'demos/hinkali.html',kicker:'Живое демо →'},
+  {f:'bot',img:'assets/zayavkabot_hero.png',title:'ЗаявкаБот — Telegram-бот + воронка и мини-CRM',sub:'симулятор aiogram 3, живая воронка конверсии и экспорт в CSV',tags:['telegram','воронка'],url:'demos/zayavkabot.html',kicker:'Симулятор бота →'},
+  {f:'bot',img:'assets/bazaznaniy_hero.png',title:'БазаЗнаний ИИ — RAG-ассистент по документам',sub:'точность покрытия файлов, поиск с цитатами и шкала уверенности',tags:['rag ai','инфографика'],url:'demos/bazaznaniy_ai.html',kicker:'RAG-поиск →'},
+];
+let cur='all';
+function render(){
+  document.getElementById('caseGrid').innerHTML=cases.filter(c=>cur==='all'||c.f===cur).map(c=>{
+    const bg=c.img?`background:linear-gradient(180deg,rgba(14,16,20,.15),rgba(14,16,20,.82)),url('${c.img}') center/cover;color:#fff;border-color:transparent`:c.grad;
+    return `
+    <div class="case ${c.flag?'flag':''}">
+      <a class="case-vis" style="${bg};min-height:${c.flag?'340px':'270px'}" href="${c.url}">
+        <div style="font-size:12px;font-weight:700;opacity:.92;display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);width:fit-content">${c.kicker}</div>
+        <div><div style="font-size:${c.flag?'32px':'23px'};font-weight:700;letter-spacing:-.03em;margin:18px 0 6px">${c.title}</div><div style="font-size:14px;opacity:.9">${c.sub}</div></div>
+      </a>
+      <div class="case-cap"><div><h3>${c.title.split(' — ')[0]}</h3><p>${c.title.split(' — ')[1]||''}</p></div><div class="tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>
+    </div>`;
+  }).join('');
+}
+document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');cur=b.dataset.f;render();});
+render();
+</script>
+</body>
+</html>
