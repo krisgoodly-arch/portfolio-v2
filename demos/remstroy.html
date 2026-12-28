@@ -66,6 +66,29 @@ input[type=range]{width:100%;accent-color:var(--terra);margin:6px 0 12px}
 .case{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px}
 .case .meta{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;font-size:12px}
 .pill{background:var(--sand);padding:4px 10px;border-radius:999px;font-weight:600}
+.carousel-wrap{background:#fff;border:1px solid var(--border);border-radius:24px;overflow:hidden;box-shadow:0 12px 34px rgba(34,31,28,.07)}
+.carousel-viewport{overflow:hidden;position:relative}
+.carousel-track{display:flex;transition:transform .42s cubic-bezier(.22,.68,.24,1)}
+.carousel-slide{min-width:100%;display:grid;grid-template-columns:1.15fr .85fr;align-items:stretch}
+@media(max-width:860px){.carousel-slide{grid-template-columns:1fr}}
+.carousel-slide img{width:100%;height:100%;min-height:320px;max-height:430px;object-fit:cover;display:block}
+.carousel-body{padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.stars{color:var(--terra);font-size:15px;letter-spacing:2px}
+.quote{font-size:14px;line-height:1.58;color:var(--ink);font-style:italic;border-left:3px solid var(--terra);padding-left:14px}
+.c-author{font-size:13px}
+.c-author small{display:block;color:var(--muted);font-size:12px}
+.c-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.c-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:#fff;color:var(--ink);font-size:18px;font-weight:700;cursor:pointer;display:grid;place-items:center;transition:.15s}
+.c-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.c-dots{display:flex;gap:8px;align-items:center}
+.c-dot{width:10px;height:10px;border-radius:999px;border:none;background:var(--border);cursor:pointer;transition:.2s;padding:0}
+.c-dot.active{width:28px;background:var(--terra)}
+.c-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:720px){.c-thumbs{grid-template-columns:repeat(2,1fr)}}
+.c-thumb{background:#fff;border:2px solid transparent;border-radius:14px;overflow:hidden;cursor:pointer;transition:.15s;text-align:left;padding:0}
+.c-thumb.active{border-color:var(--terra);box-shadow:0 6px 18px rgba(200,90,50,.15)}
+.c-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.c-thumb span{display:block;padding:8px 10px;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:18px;background:#fff}
 table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
 th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--border)}
@@ -221,12 +244,95 @@ details p{margin-top:8px;font-size:13px;color:var(--muted)}
   </section>
 
   <section class="section" id="cases">
-    <h2>Недавно сданные объекты</h2>
-    <div class="cases">
-      <div class="case"><strong>ЖК «Символ» · 2-комн. квартира</strong><div class="meta"><span class="pill">64 м²</span><span class="pill">Евроремонт</span><span class="pill">58 дней</span><span class="pill" style="color:var(--terra)">1 740 000 ₽</span></div><p style="font-size:13px;color:var(--muted)">Теневые потолки, микроцемент в санузле, коллекторная разводка Rehau, трековый свет. Экономия на материалах — 184 000 ₽.</p></div>
-      <div class="case"><strong>ЖК «Остров» · 3-комн. квартира</strong><div class="meta"><span class="pill">96 м²</span><span class="pill">Дизайнерский</span><span class="pill">92 дня</span><span class="pill" style="color:var(--terra)">3 420 000 ₽</span></div><p style="font-size:13px;color:var(--muted)">Вторичка с полной перепланировкой, шумоизоляция по кругу, тёплый пол и «умный дом» на Алисе.</p></div>
-      <div class="case"><strong>КП «Истра Парк» · Коттедж</strong><div class="meta"><span class="pill">145 м²</span><span class="pill">Капитальный</span><span class="pill">110 дней</span><span class="pill" style="color:var(--terra)">4 180 000 ₽</span></div><p style="font-size:13px;color:var(--muted)">Котельная под ключ, лестница из дуба, инженерная доска, 3 санузла с душевыми трапами.</p></div>
-      <div class="case"><strong>ЖК «Сердце Столицы» · Студия</strong><div class="meta"><span class="pill">34 м²</span><span class="pill">Косметический</span><span class="pill">29 дней</span><span class="pill" style="color:var(--terra)">495 000 ₽</span></div><p style="font-size:13px;color:var(--muted)">Быстрая подготовка под аренду с закупкой и сборкой кухни. Окупаемость ремонта — 14 месяцев.</p></div>
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+      <div>
+        <h2>Отзывы и сданные объекты</h2>
+        <p style="color:var(--muted);font-size:14px">Листайте реальные завершённые проекты — к каждому отзыву прикреплено фото именно этого объекта.</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span style="font-size:13px;color:var(--muted);font-weight:600;margin-right:4px" id="cCounter">1 / 4</span>
+        <button class="c-btn" type="button" onclick="moveCarousel(-1)" aria-label="Предыдущий отзыв">←</button>
+        <button class="c-btn" type="button" onclick="moveCarousel(1)" aria-label="Следующий отзыв">→</button>
+      </div>
+    </div>
+
+    <div class="carousel-wrap" id="revCarousel">
+      <div class="carousel-viewport">
+        <div class="carousel-track" id="cTrack">
+          <div class="carousel-slide">
+            <img src="../assets/remstroy_bath.jpg" alt="ЖК Символ — микроцемент в санузле и теневые потолки">
+            <div class="carousel-body">
+              <div>
+                <div class="stars">★★★★★</div>
+                <h3 style="font-family:Georgia,serif;font-size:22px;margin:8px 0">ЖК «Символ» · 2-комн. квартира</h3>
+                <div class="meta" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12px"><span class="pill">64 м²</span><span class="pill">Евроремонт</span><span class="pill">58 дней</span><span class="pill" style="color:var(--terra)">1 740 000 ₽</span></div>
+                <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Теневые потолки, бесшовный микроцемент в санузле, коллекторная разводка Rehau, трековый свет. Экономия на материалах — 184 000 ₽.</p>
+                <div class="quote">«Больше всего переживали за санузел и сроки. В итоге микроцемент сделали идеально ровно, каждую пятницу присылали видеоотчёт, и сдали ровно на 58-й день без доплат.»</div>
+              </div>
+              <div class="c-author"><b>Алексей и Дарья К.</b><small>Владельцы квартиры · отзыв на Яндекс Картах · 12 мая 2026</small></div>
+            </div>
+          </div>
+
+          <div class="carousel-slide">
+            <img src="../assets/remstroy_kitchen.png" alt="ЖК Остров — кухня-гостиная из светлого дуба после перепланировки">
+            <div class="carousel-body">
+              <div>
+                <div class="stars">★★★★★</div>
+                <h3 style="font-family:Georgia,serif;font-size:22px;margin:8px 0">ЖК «Остров» · 3-комн. квартира</h3>
+                <div class="meta" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12px"><span class="pill">96 м²</span><span class="pill">Дизайнерский</span><span class="pill">92 дня</span><span class="pill" style="color:var(--terra)">3 420 000 ₽</span></div>
+                <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Полная перепланировка, кухня-гостиная в светлом дубе с островом, шумоизоляция по кругу, тёплый пол и «умный дом» на Алисе.</p>
+                <div class="quote">«Кухня-гостиная получилась один в один как на 3D-визуализации. Отдельный плюс — сами согласовали перепланировку и привезли всю технику со скидкой 15%.»</div>
+              </div>
+              <div class="c-author"><b>Михаил Р.</b><small>Владелец квартиры · отзыв на 2ГИС · 27 апреля 2026</small></div>
+            </div>
+          </div>
+
+          <div class="carousel-slide">
+            <img src="../assets/remstroy_cottage.jpg" alt="КП Истра Парк — коттедж с лестницей из дуба и панорамными окнами">
+            <div class="carousel-body">
+              <div>
+                <div class="stars">★★★★★</div>
+                <h3 style="font-family:Georgia,serif;font-size:22px;margin:8px 0">КП «Истра Парк» · Коттедж</h3>
+                <div class="meta" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12px"><span class="pill">145 м²</span><span class="pill">Капитальный</span><span class="pill">110 дней</span><span class="pill" style="color:var(--terra)">4 180 000 ₽</span></div>
+                <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Котельная под ключ, лестница из дуба со стеклянным ограждением, инженерная доска и 3 санузла с душевыми трапами.</p>
+                <div class="quote">«С нуля собрали котельную, уложили доску по всему первому этажу и поставили шикарную дубовую лестницу. Бригада работала аккуратно, ни одного сора на участке.»</div>
+              </div>
+              <div class="c-author"><b>Елена и Сергей Т.</b><small>Загородный дом · отзыв на Профи.ру · 15 апреля 2026</small></div>
+            </div>
+          </div>
+
+          <div class="carousel-slide">
+            <img src="../assets/remstroy_studio.jpg" alt="ЖК Сердце Столицы — светлая студия 34 м2 под аренду">
+            <div class="carousel-body">
+              <div>
+                <div class="stars">★★★★★</div>
+                <h3 style="font-family:Georgia,serif;font-size:22px;margin:8px 0">ЖК «Сердце Столицы» · Студия</h3>
+                <div class="meta" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12px"><span class="pill">34 м²</span><span class="pill">Косметический</span><span class="pill">29 дней</span><span class="pill" style="color:var(--terra)">495 000 ₽</span></div>
+                <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Быстрая подготовка под аренду с закупкой, доставкой и сборкой кухни. Сдали жильцам на 3-й день после клининга, окупаемость — 14 мес.</p>
+                <div class="quote">«Брали квартиру как инвестицию — нужно было быстро и красиво без лишних трат. Уложились ровно в 29 дней и 495 000 ₽, жильцы нашлись с первого показа!»</div>
+              </div>
+              <div class="c-author"><b>Андрей Н.</b><small>Инвестор · отзыв на Яндекс Картах · 02 апреля 2026</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-controls">
+      <div class="c-dots" id="cDots">
+        <button class="c-dot active" type="button" onclick="goSlide(0)" aria-label="Слайд 1"></button>
+        <button class="c-dot" type="button" onclick="goSlide(1)" aria-label="Слайд 2"></button>
+        <button class="c-dot" type="button" onclick="goSlide(2)" aria-label="Слайд 3"></button>
+        <button class="c-dot" type="button" onclick="goSlide(3)" aria-label="Слайд 4"></button>
+      </div>
+      <span style="font-size:12px;color:var(--muted)">Можно листать стрелками ← / → или свайпом</span>
+    </div>
+
+    <div class="c-thumbs" id="cThumbs">
+      <button class="c-thumb active" type="button" onclick="goSlide(0)"><img src="../assets/remstroy_bath.jpg" alt="ЖК Символ"><span>ЖК «Символ» · 64 м²</span></button>
+      <button class="c-thumb" type="button" onclick="goSlide(1)"><img src="../assets/remstroy_kitchen.png" alt="ЖК Остров"><span>ЖК «Остров» · 96 м²</span></button>
+      <button class="c-thumb" type="button" onclick="goSlide(2)"><img src="../assets/remstroy_cottage.jpg" alt="КП Истра Парк"><span>КП «Истра Парк» · 145 м²</span></button>
+      <button class="c-thumb" type="button" onclick="goSlide(3)"><img src="../assets/remstroy_studio.jpg" alt="ЖК Сердце Столицы"><span>ЖК «Сердце Столицы» · 34 м²</span></button>
     </div>
   </section>
 
@@ -275,6 +381,29 @@ bindSeg('#tierSeg',b=>{rate=+b.dataset.rate;matRate=+b.dataset.mat;days=+b.datas
 bindSeg('#bathSeg',b=>{bathAdd=+b.dataset.b;});
 document.querySelectorAll('#addonBox .chk input').forEach(ch=>ch.onchange=()=>{ch.closest('.chk').classList.toggle('on',ch.checked);upd();});
 function showToast(){const t=document.getElementById('toast');t.style.display='block';clearTimeout(window._t);window._t=setTimeout(()=>t.style.display='none',3200);}
+let curSlide=0;
+const totalSlides=4;
+function goSlide(i){
+  curSlide=(i+totalSlides)%totalSlides;
+  document.getElementById('cTrack').style.transform=`translateX(-${curSlide*100}%)`;
+  document.getElementById('cCounter').textContent=`${curSlide+1} / ${totalSlides}`;
+  document.querySelectorAll('#cDots .c-dot').forEach((d,idx)=>d.classList.toggle('active',idx===curSlide));
+  document.querySelectorAll('#cThumbs .c-thumb').forEach((t,idx)=>t.classList.toggle('active',idx===curSlide));
+}
+function moveCarousel(d){goSlide(curSlide+d);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')moveCarousel(1);
+  if(e.key==='ArrowLeft')moveCarousel(-1);
+});
+let touchX=null;
+const cWrap=document.getElementById('revCarousel');
+cWrap.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;},{passive:true});
+cWrap.addEventListener('touchend',e=>{
+  if(touchX===null)return;
+  const dx=e.changedTouches[0].clientX-touchX;
+  if(Math.abs(dx)>45)moveCarousel(dx<0?1:-1);
+  touchX=null;
+},{passive:true});
 upd();
 </script>
 </body>
