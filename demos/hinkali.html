@@ -2,220 +2,371 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Хинкали &amp; Тесто — Грузинская кухня, комбо-наборы и доставка</title>
+<title>Хинкали &amp; Тесто — Быстрая доставка грузинской кухни (UX как dostavkakaifa.ru)</title>
 <style>
-:root{--bg:#FFF9F2;--card:#FFFFFF;--wine:#6E1F2A;--wine2:#8A2937;--gold:#D99B26;--ink:#2A1A17;--muted:#7A645F;--border:#EEDFCF}
+:root{
+  --bg:#F4F2EF;--sheet:#FFFFFF;--wine:#6E1F2A;--wine2:#8A2937;--gold:#D99B26;
+  --ink:#181414;--muted:#6F6664;--soft:#F3ECE8;--border:#E7DDD5;--green:#15803D;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
-.bar{background:var(--wine);color:#FFF9F2;font-size:12px;text-align:center;padding:8px 16px}
-.bar a{color:#FCD34D;font-weight:700;text-decoration:none;margin-right:10px}
-.wrap{max-width:1220px;margin:0 auto;padding:0 24px 80px}
-header{display:flex;justify-content:space-between;align-items:center;height:76px;border-bottom:1px solid var(--border);margin-bottom:24px;gap:14px;flex-wrap:wrap}
-.logo{font-family:Georgia,serif;font-size:24px;font-weight:700;color:var(--wine)}
-nav{display:flex;gap:18px;font-size:13px;font-weight:600;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none}
-.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center;margin-bottom:32px}
-@media(max-width:860px){.hero{grid-template-columns:1fr}}
-h1{font-family:Georgia,serif;font-size:clamp(32px,4.2vw,50px);line-height:1.05;color:var(--wine);margin-bottom:12px}
-h2{font-family:Georgia,serif;font-size:clamp(24px,3vw,30px);color:var(--wine);margin-bottom:8px}
-.hero img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px;box-shadow:0 16px 40px rgba(110,31,42,.15)}
-.eta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
-.eta div{background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 16px;font-size:12px}
-.eta strong{display:block;font-size:16px;color:var(--wine)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.tab{padding:9px 15px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
-.tab.active{background:var(--wine);color:#FFF9F2;border-color:var(--wine)}
-.layout{display:grid;grid-template-columns:1.38fr .62fr;gap:22px;align-items:start;margin-bottom:44px}
-@media(max-width:920px){.layout{grid-template-columns:1fr}}
-.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media(max-width:600px){.menu{grid-template-columns:1fr}}
-.dish{background:#fff;border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.dish .tag{display:inline-block;padding:2px 8px;border-radius:999px;background:#FDEEE8;color:var(--wine);font-size:10px;font-weight:700;margin-left:6px}
-.dish p{font-size:12px;color:var(--muted);margin-top:4px}
-.cart{background:var(--wine);color:#FFF9F2;border-radius:24px;padding:22px;position:sticky;top:16px}
-.cart label{display:block;font-size:11px;opacity:.8;margin:10px 0 4px}
-.cart select,.cart input{width:100%;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:12px}
-.cart select option{color:var(--ink)}
-.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
-.mode button{padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
-.mode button.active{background:var(--gold);color:#2A1A17;border-color:var(--gold)}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--bg);font-weight:700;cursor:pointer;color:var(--wine)}
-.btn{width:100%;padding:13px;border-radius:999px;background:var(--gold);color:#2A1A17;font-weight:800;border:none;cursor:pointer;font-size:14px;margin-top:12px}
-.prog{height:8px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden;margin:10px 0 6px}
-.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
-.combos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:44px}
-@media(max-width:800px){.combos{grid-template-columns:1fr}}
-.combo{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:40px}
-@media(max-width:800px){.zones{grid-template-columns:1fr}}
-.zcard{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;font-size:13px}
-details{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:10px}
-summary{font-weight:700;font-size:14px;cursor:pointer}
-details p{margin-top:8px;font-size:13px;color:var(--muted)}
-.toast{position:fixed;right:20px;bottom:20px;background:var(--wine);color:#fff;padding:14px 20px;border-radius:14px;font-weight:600;display:none;z-index:50}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.4;padding-bottom:84px}
+.topnote{background:var(--wine);color:#FFF9F2;font-size:12px;text-align:center;padding:7px 14px}
+.topnote a{color:#FCD34D;font-weight:700;text-decoration:none;margin-right:10px}
+
+/* Sticky main header (dostavkakaifa-style) */
+.hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.hdr-in{max-width:1360px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{font-family:Georgia,serif;font-size:23px;font-weight:700;color:var(--wine);letter-spacing:-.02em;white-space:nowrap}
+.meta{font-size:12px;color:var(--muted);line-height:1.25}
+.meta b{color:var(--ink)}
+.mode-pill{display:flex;background:var(--soft);padding:4px;border-radius:999px;gap:2px}
+.mode-pill button{border:none;background:transparent;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}
+.mode-pill button.active{background:#fff;color:var(--wine);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.addr-btn{border:1px solid var(--border);background:#fff;border-radius:999px;padding:9px 14px;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cart-btn{border:none;background:var(--wine);color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:0 6px 18px rgba(110,31,42,.22)}
+.cart-btn .cnt{background:var(--gold);color:#2A1A17;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:800}
+
+/* Stories promo row */
+.wrap{max-width:1360px;margin:0 auto;padding:18px 20px 0}
+.stories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px;overflow-x:auto}
+@media(max-width:980px){.stories{grid-template-columns:repeat(5,minmax(190px,1fr));padding-bottom:6px}}
+.story{border-radius:20px;padding:18px;min-height:142px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.16s;position:relative;overflow:hidden}
+.story:hover{transform:translateY(-2px)}
+.story span{font-size:11px;font-weight:700;background:rgba(255,255,255,.22);padding:4px 9px;border-radius:999px;width:fit-content}
+.story strong{font-size:17px;line-height:1.15;letter-spacing:-.02em}
+.story small{font-size:11px;opacity:.92}
+
+/* White rounded sheet + sticky category pills */
+.sheet{background:var(--sheet);border-radius:28px 28px 24px 24px;padding:16px 22px 32px;box-shadow:0 8px 30px rgba(0,0,0,.04);border:1px solid var(--border)}
+.catbar{position:sticky;top:69px;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);padding:12px 0;margin-bottom:16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pills{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px}
+.pill{border:none;background:var(--soft);color:var(--ink);border-radius:999px;padding:9px 15px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.14s}
+.pill.active{background:var(--wine);color:#fff}
+.search-box{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:6px 12px;min-width:210px}
+.search-box input{border:none;background:transparent;outline:none;font-size:12px;width:100%;color:var(--ink)}
+
+/* Main content grid + right featured sticky widget */
+.main-grid{display:grid;grid-template-columns:1fr 296px;gap:22px;align-items:start}
+@media(max-width:1100px){.main-grid{grid-template-columns:1fr}}
+.sec-title{font-family:Georgia,serif;font-size:24px;color:var(--wine);margin:10px 0 14px;display:flex;justify-content:space-between;align-items:center}
+.sec-title small{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted);font-weight:600}
+
+/* Compact menu card grid (dostavkakaifa ergonomics) */
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.menu-grid{grid-template-columns:1fr}}
+.dcard{background:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.16s}
+.dcard:hover{box-shadow:0 10px 24px rgba(110,31,42,.08);border-color:#D8C5B6}
+.dimg{position:relative;aspect-ratio:4/3;background:#F7F3EE;overflow:hidden}
+.dimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .28s}
+.dcard:hover .dimg img{transform:scale(1.04)}
+.badge{position:absolute;top:10px;left:10px;padding:4px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.badge.hit{background:var(--wine);color:#fff}
+.badge.new{background:#15803D;color:#fff}
+.badge.hot{background:#EA580C;color:#fff}
+.dbody{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1;justify-content:space-between;gap:10px}
+.dtitle{font-size:15px;font-weight:700;line-height:1.25;color:var(--ink)}
+.dmeta{font-size:11px;font-weight:700;color:var(--wine);margin:4px 0}
+.ddesc{font-size:12px;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.add-pill{width:100%;border:none;background:var(--soft);color:var(--wine);border-radius:999px;padding:10px 14px;font-size:13px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:.15s}
+.add-pill:hover{background:#EAE0DA}
+.step-pill{width:100%;background:var(--wine);color:#fff;border-radius:999px;padding:5px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px}
+.step-pill button{width:30px;height:30px;border-radius:50%;border:none;background:rgba(255,255,255,.18);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+
+/* Sticky featured card ("Стоит попробовать!") */
+.feat{position:sticky;top:148px;background:linear-gradient(155deg,#FFF4DF 0%,#FFE6B8 100%);border:1px solid #F3D19C;border-radius:24px;padding:18px;box-shadow:0 10px 26px rgba(217,155,38,.16)}
+@media(max-width:1100px){.feat{position:static;margin-top:20px}}
+.feat-lbl{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--wine);letter-spacing:.05em;margin-bottom:10px;display:flex;justify-content:space-between}
+.feat img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin-bottom:12px;display:block}
+.feat h3{font-family:Georgia,serif;font-size:20px;color:var(--ink);margin-bottom:4px}
+.feat p{font-size:12px;color:#5C4A32;margin-bottom:12px}
+.feat-dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.feat-dots button{width:8px;height:8px;border-radius:999px;border:none;background:rgba(110,31,42,.22);cursor:pointer;padding:0}
+.feat-dots button.active{width:22px;background:var(--wine)}
+
+/* Slide-over cart drawer */
+.drawer-bg{position:fixed;inset:0;background:rgba(24,20,20,.55);backdrop-filter:blur(4px);display:none;z-index:100}
+.drawer-bg.open{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100vw);background:#fff;z-index:101;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.22);transform:translateX(100%);transition:transform .28s ease}
+.drawer.open{transform:translateX(0)}
+.dr-head{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.dr-head h3{font-family:Georgia,serif;font-size:22px;color:var(--wine)}
+.dr-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:#fff;font-size:18px;cursor:pointer}
+.dr-body{flex:1;overflow:auto;padding:16px 20px}
+.c-item{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.c-item img{width:56px;height:48px;object-fit:cover;border-radius:10px}
+.c-item strong{font-size:13px;display:block}
+.c-item small{font-size:11px;color:var(--muted)}
+.c-step{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:3px}
+.c-step button{width:24px;height:24px;border-radius:50%;border:none;background:#fff;font-weight:800;color:var(--wine);cursor:pointer}
+.prog{height:8px;background:var(--soft);border-radius:999px;overflow:hidden;margin:12px 0 6px}
+.prog i{display:block;height:100%;background:var(--wine);transition:width .25s}
+.dr-body input,.dr-body select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#FAF8F6;font-size:13px;margin:4px 0 10px}
+.dr-foot{padding:16px 20px;border-top:1px solid var(--border);background:#FAF8F6}
+.dr-order{width:100%;border:none;background:var(--wine);color:#fff;border-radius:999px;padding:14px;font-size:14px;font-weight:800;cursor:pointer}
+
+.mob-bar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:var(--wine);color:#fff;border-radius:999px;padding:12px 18px;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;box-shadow:0 12px 28px rgba(110,31,42,.35);cursor:pointer}
+@media(max-width:720px){.mob-bar{display:flex}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:80px;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:120}
 </style>
 </head>
 <body>
-<div class="bar"><a href="../index.html">← В портфолио</a> Хинкали &amp; Тесто · 16 блюд по 5 категориям + комбо-наборы + самовывоз −10% + промокоды + зоны доставки</div>
+<div class="topnote"><a href="../index.html">← В портфолио</a> Хинкали &amp; Тесто · удобный UX доставки в стиле dostavkakaifa.ru · 24 блюда с фото, липкие категории, поиск и выезжающая корзина</div>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="brand">
+      <div class="logo">Хинкали &amp; Тесто</div>
+      <div class="meta"><b>~40 мин</b> · ★ 4.9<br>11:00–23:00 · без наценок</div>
+    </div>
+    <div class="mode-pill" id="hdrMode">
+      <button class="active" data-m="delivery">Доставка</button>
+      <button data-m="pickup">Самовывоз −10%</button>
+    </div>
+    <button class="addr-btn" onclick="openCart()">📍 Москва, центр · 35 мин</button>
+    <button class="cart-btn" onclick="openCart()">Корзина <span class="cnt" id="hCnt">3</span> <span id="hTot">1 380 ₽</span></button>
+  </div>
+</header>
+
 <div class="wrap">
-  <header>
-    <div class="logo">Хинкали &amp; Тесто</div>
-    <nav><a href="#combos">Комбо</a><a href="#menuSec">Меню</a><a href="#zones">Зоны доставки</a><a href="#faq">FAQ</a></nav>
-    <span style="font-size:12px;color:var(--muted)">Ежедневно 11:00–23:00 · ★ 4.9</span>
-  </header>
+  <!-- Promo Stories Row -->
+  <div class="stories">
+    <div class="story" style="background:linear-gradient(135deg,#6E1F2A,#A23244)" onclick="quickPromo('FIRST15')">
+      <span>Промокод</span><strong>−15% на первый заказ</strong><small>Код: FIRST15 →</small>
+    </div>
+    <div class="story" style="background:linear-gradient(135deg,#1D4ED8,#2563EB)" onclick="setMode('pickup')">
+      <span>Выгодно</span><strong>−10% за самовывоз</strong><small>Готово за 20 минут</small>
+    </div>
+    <div class="story" style="background:linear-gradient(135deg,#15803D,#16A34A)" onclick="filterCat('combo')">
+      <span>Комбо</span><strong>Сеты на компанию −22%</strong><small>Смотреть комбо →</small>
+    </div>
+    <div class="story" style="background:linear-gradient(135deg,#B45309,#D99B26)" onclick="filterCat('khin')">
+      <span>Из печи</span><strong>Доставка 0 ₽ от 1 500 ₽</strong><small>Термосумка 72°C</small>
+    </div>
+    <div class="story" style="background:linear-gradient(135deg,#4338CA,#6366F1)" onclick="quickPromo('TBILISI10')">
+      <span>Постоянным</span><strong>−10% на любой заказ</strong><small>Код: TBILISI10 →</small>
+    </div>
+  </div>
 
-  <section class="hero">
-    <div>
-      <h1>Горячие хинкали и хачапури прямо из печи к вашему столу</h1>
-      <p style="color:var(--muted);font-size:15px;line-height:1.55">Лепим вручную каждые 2 часа, печём в настоящей каменной печи. Заказывайте напрямую на сайте — без наценок агрегаторов, со скидкой <b>−10%</b> на самовывоз и бесплатной доставкой от 1 500 ₽.</p>
-      <div class="eta">
-        <div><strong>5 мин</strong>приём заказа</div>
-        <div><strong>20 мин</strong>печь и лепка</div>
-        <div><strong>20 мин</strong>термосумка 72°C</div>
-        <div><strong>−10%</strong>на самовывоз</div>
+  <!-- Rounded White Sheet with Sticky Category Bar -->
+  <div class="sheet">
+    <div class="catbar">
+      <div class="pills" id="catPills">
+        <button class="pill active" data-c="all">Все (24)</button>
+        <button class="pill" data-c="hits">🔥 Хиты</button>
+        <button class="pill" data-c="combo">🎁 Комбо</button>
+        <button class="pill" data-c="khin">🥟 Хинкали</button>
+        <button class="pill" data-c="hach">🧀 Хачапури</button>
+        <button class="pill" data-c="grill">🥩 Мангал</button>
+        <button class="pill" data-c="soup">🍲 Супы</button>
+        <button class="pill" data-c="salad">🥗 Салаты и закуски</button>
+        <button class="pill" data-c="drink">🥤 Напитки и соусы</button>
+      </div>
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="searchBox" placeholder="Найти блюдо (хинкали, сыр, суп...)">
       </div>
     </div>
-    <img src="../assets/hinkali.jpg" alt="Грузинская кухня Хинкали и Тесто">
-  </section>
 
-  <section id="combos">
-    <h2>Выгодные комбо-наборы</h2>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Экономия до 22% на ужин вдвоём, семью или офис.</p>
-    <div class="combos">
-      <div class="combo" style="overflow:hidden;padding:0"><img src="../assets/hinkali_khachapuri.jpg" alt="Хачапури по-аджарски" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block"><div style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;flex:1"><div><strong>«Тбилисский вечер» (на 2-х)</strong><p style="font-size:12px;color:var(--muted);margin-top:4px">Хинкали говядина (5 шт) + Хачапури по-аджарски + 2 лимонада Натахтари</p></div><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--wine);font-size:18px">1 390 ₽</b><button class="tab active" onclick="addCombo({1:1,5:1,13:2})">+ В заказ</button></div></div></div>
-      <div class="combo" style="overflow:hidden;padding:0"><img src="../assets/hinkali.jpg" alt="Большое грузинское застолье" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block"><div style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;flex:1"><div><strong>«Большое застолье» (на 4-х)</strong><p style="font-size:12px;color:var(--muted);margin-top:4px">Хинкали микс (10 шт) + Хачапури по-мегрельски + Шашлык + Салат с сулугуни</p></div><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--wine);font-size:18px">2 890 ₽</b><button class="tab active" onclick="addCombo({1:1,2:1,6:1,9:1,11:1})">+ В заказ</button></div></div></div>
-      <div class="combo" style="overflow:hidden;padding:0"><img src="../assets/hinkali_grill.jpg" alt="Шашлык и люля-кебаб на углях" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block"><div style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;flex:1"><div><strong>«Мангал-бокс» (на компанию)</strong><p style="font-size:12px;color:var(--muted);margin-top:4px">Шашлык свиной + Люля-кебаб + Овощи на углях + Ткемали и Сацебели</p></div><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--wine);font-size:18px">2 150 ₽</b><button class="tab active" onclick="addCombo({9:1,10:1,15:1,16:1})">+ В заказ</button></div></div></div>
-    </div>
-  </section>
-
-  <section id="menuSec">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-      <h2>Меню кухни (16 позиций)</h2>
-      <label style="font-size:12px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:6px"><input type="checkbox" id="kbjuToggle"> Показывать КБЖУ</label>
-    </div>
-    <div class="tabs" id="catTabs">
-      <button class="tab active" data-c="all">Все (16)</button>
-      <button class="tab" data-c="khin">Хинкали</button>
-      <button class="tab" data-c="hach">Хачапури и выпечка</button>
-      <button class="tab" data-c="grill">Мангал</button>
-      <button class="tab" data-c="salad">Салаты и закуски</button>
-      <button class="tab" data-c="drink">Напитки и соусы</button>
-    </div>
-
-    <div class="layout">
-      <div class="menu" id="menu"></div>
-      <div class="cart">
-        <div class="mode">
-          <button class="active" data-m="delivery">Доставка</button>
-          <button data-m="pickup">Самовывоз −10%</button>
-        </div>
-        <div id="lines" style="font-size:12px;margin:8px 0;line-height:1.55;max-height:160px;overflow:auto"></div>
-        <div class="prog"><i id="pfill" style="width:76%"></i></div>
-        <div style="font-size:11px;opacity:.9" id="plbl">До бесплатной доставки осталось 360 ₽</div>
-
-        <label>Зона доставки</label>
-        <select id="zoneSel">
-          <option value="250" data-t="35–45 мин">Центр / ТТК (250 ₽ · 35–45 мин)</option>
-          <option value="320" data-t="45–55 мин">ЗАО / ЮЗАО (320 ₽ · 45–55 мин)</option>
-          <option value="450" data-t="55–70 мин">За МКАД до 7 км (450 ₽ · 55–70 мин)</option>
-        </select>
-
-        <label>Приготовление / приборы</label>
-        <select id="prepSel">
-          <option>Как можно быстрее · 2 комплекта приборов</option>
-          <option>К 19:00 · 4 комплекта приборов</option>
-          <option>К 20:30 · без приборов (эко)</option>
-        </select>
-
-        <label>Промокод (попробуйте TBILISI10 или FIRST15)</label>
-        <div style="display:flex;gap:6px">
-          <input id="promo" placeholder="TBILISI10">
-          <button onclick="applyPromo()" style="padding:0 12px;border-radius:10px;border:none;background:var(--gold);font-weight:800;cursor:pointer;font-size:12px">OK</button>
-        </div>
-
-        <div style="font-size:12px;opacity:.85;margin-top:10px" id="discInfo"></div>
-        <div style="font-size:32px;font-weight:800;color:var(--gold);margin-top:4px" id="tot">1 390 ₽</div>
-        <button class="btn" onclick="go()">Оформить заказ →</button>
+    <div class="main-grid">
+      <div>
+        <div class="sec-title"><span id="secHeading">Всё меню</span><small id="secCount">24 блюда</small></div>
+        <div class="menu-grid" id="menuGrid"></div>
       </div>
-    </div>
-  </section>
 
-  <section id="zones">
-    <h2>Зоны и условия доставки</h2>
-    <div class="zones">
-      <div class="zcard"><strong>Зелёная зона (до 4 км)</strong><p style="color:var(--muted);margin-top:4px">Среднее время: <b>35–45 мин</b>. Бесплатно от 1 500 ₽.</p></div>
-      <div class="zcard"><strong>Жёлтая зона (4–8 км)</strong><p style="color:var(--muted);margin-top:4px">Среднее время: <b>45–55 мин</b>. Бесплатно от 2 200 ₽.</p></div>
-      <div class="zcard"><strong>Самовывоз из пекарни</strong><p style="color:var(--muted);margin-top:4px">Готово за <b>20 мин</b>. Скидка <b>−10%</b> на всё меню.</p></div>
+      <!-- Sticky right featured widget ("Стоит попробовать") -->
+      <aside class="feat" id="featBox"></aside>
     </div>
-  </section>
-
-  <section id="faq">
-    <h2>Частые вопросы</h2>
-    <details open><summary>Как хинкали доезжают горячими?</summary><p>Упаковываем в фольгированные термобоксы и везём в сумках с подогревом 72°C. Бульон внутри сохраняется полностью.</p></details>
-    <details><summary>Есть ли жареные хинкали или без свинины?</summary><p>Да, в меню есть хинкали с бараниной, с курицей, с сыром сулугуни и грибами. По желанию поджарим любую порцию до золотистой корочки.</p></details>
-    <details><summary>Какие промокоды действуют прямо сейчас?</summary><p><b>TBILISI10</b> даёт скидку −10% на любой заказ, <b>FIRST15</b> — скидку −15% на первый заказ через сайт.</p></details>
-  </section>
+  </div>
 </div>
+
+<!-- Slide-over Cart & Lead Checkout Drawer -->
+<div class="drawer-bg" id="drBg" onclick="closeCart()"></div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Корзина заказа">
+  <div class="dr-head">
+    <h3>Ваш заказ</h3>
+    <button class="dr-x" onclick="closeCart()" aria-label="Закрыть">×</button>
+  </div>
+  <div class="dr-body">
+    <div class="mode-pill" id="drMode" style="margin-bottom:10px">
+      <button class="active" data-m="delivery" style="flex:1">Доставка</button>
+      <button data-m="pickup" style="flex:1">Самовывоз −10%</button>
+    </div>
+    <div id="drItems"></div>
+    <div class="prog"><i id="pfill" style="width:70%"></i></div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:12px" id="plbl"></div>
+
+    <div style="display:flex;gap:6px;margin-bottom:10px">
+      <input id="promoIn" placeholder="Промокод (FIRST15 / TBILISI10)" style="margin:0">
+      <button onclick="applyPromo()" style="border:none;background:var(--gold);color:#2A1A17;font-weight:800;border-radius:10px;padding:0 14px;cursor:pointer">OK</button>
+    </div>
+
+    <label style="font-size:11px;font-weight:700;color:var(--muted)">Имя и телефон для заказа *</label>
+    <input id="cName" placeholder="Ваше имя (например, Игорь)">
+    <input id="cPhone" type="tel" placeholder="+7 (999) 000-00-00">
+    <div id="zoneWrap">
+      <label style="font-size:11px;font-weight:700;color:var(--muted)">Зона доставки и адрес</label>
+      <select id="zoneSel">
+        <option value="250">Центр / ТТК (250 ₽ · 35–45 мин)</option>
+        <option value="320">ЗАО / ЮЗАО (320 ₽ · 45–55 мин)</option>
+        <option value="450">За МКАД до 7 км (450 ₽ · 55–70 мин)</option>
+      </select>
+      <input id="cAddr" placeholder="Улица, дом, подъезд, квартира">
+    </div>
+  </div>
+  <div class="dr-foot">
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px"><span>Скидка / доставка</span><span id="drSub">—</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px"><span style="font-weight:700">Итого к оплате</span><strong style="font-size:24px;color:var(--wine)" id="drTot">0 ₽</strong></div>
+    <button class="dr-order" onclick="submitOrder()">Оформить заказ →</button>
+  </div>
+</div>
+
+<div class="mob-bar" onclick="openCart()"><span id="mLbl">Корзина · 3 блюда</span><span id="mTot">1 380 ₽ →</span></div>
 <div class="toast" id="toast"></div>
+
 <script>
 const dishes=[
-  {id:1,cat:'khin',name:'Хинкали с говядиной и свининой (5 шт)',w:'450 г',kbju:'245 ккал',desc:'Фермерское мясо, кинза, зира',p:550,tag:'ХИТ'},
-  {id:2,cat:'khin',name:'Хинкали с бараниной и кинзой (5 шт)',w:'450 г',kbju:'268 ккал',desc:'Рубленая баранина, наваристый бульон',p:640},
-  {id:3,cat:'khin',name:'Хинкали с сыром сулугуни (5 шт)',w:'420 г',kbju:'275 ккал',desc:'Нежный тянущийся сыр, сливки',p:520},
-  {id:4,cat:'khin',name:'Жареные хинкали микс (5 шт)',w:'440 г',kbju:'310 ккал',desc:'Хрустящая корочка + соус мацони',p:620,tag:'НОВОЕ'},
-  {id:5,cat:'hach',name:'Хачапури по-аджарски',w:'380 г',kbju:'295 ккал',desc:'Лодочка с сулугуни, маслом и яйцом',p:590,tag:'ХИТ'},
-  {id:6,cat:'hach',name:'Хачапури по-мегрельски',w:'460 г',kbju:'315 ккал',desc:'Двойная порция сыра внутри и сверху',p:650},
-  {id:7,cat:'hach',name:'Кубдари с рубленой говядиной',w:'430 г',kbju:'290 ккал',desc:'Сванские специи, тонкое тесто',p:630},
-  {id:8,cat:'hach',name:'Лаваш из тандыра (2 шт)',w:'260 г',kbju:'230 ккал',desc:'Тёплый, с хрустящей корочкой',p:180},
-  {id:9,cat:'grill',name:'Шашлык из свиной шеи на углях',w:'250 г',kbju:'285 ккал',desc:'Подаётся с маринованным луком',p:720},
-  {id:10,cat:'grill',name:'Люля-кебаб из барашка',w:'240 г',kbju:'270 ккал',desc:'На углях с тонким лавашом',p:690},
-  {id:11,cat:'salad',name:'Тёплый салат с жареным сулугуни',w:'230 г',kbju:'195 ккал',desc:'Томаты, руккола, соус гранат',p:540},
-  {id:12,cat:'salad',name:'Пхали ассорти (шпинат, свёкла, фасоль)',w:'240 г',kbju:'175 ккал',desc:'Грецкий орех, зерна граната',p:490},
-  {id:13,cat:'drink',name:'Лимонад Натахтари (груша / тархун)',w:'500 мл',kbju:'42 ккал',desc:'Оригинал из Грузии, стекло',p:240},
-  {id:14,cat:'drink',name:'Морс домашний из облепихи',w:'500 мл',kbju:'38 ккал',desc:'Свежая ягода, минимум сахара',p:220},
-  {id:15,cat:'drink',name:'Соус Ткемали красный / зелёный',w:'50 г',kbju:'55 ккал',desc:'Алыча, чеснок, горные травы',p:110},
-  {id:16,cat:'drink',name:'Соус Сацебели фирменный',w:'50 г',kbju:'60 ккал',desc:'Томаты, кинза, хмели-сунели',p:110},
+  // Комбо (3)
+  {id:1,cat:['combo','hits'],img:'../assets/hinkali.jpg',name:'Комбо «Тбилисский вечер»',w:'1.1 кг · на 2-х',desc:'Хинкали говядина (5 шт) + Хачапури по-аджарски + 2 соуса',p:1390,badge:'hit',btxt:'−20%'},
+  {id:2,cat:['combo'],img:'../assets/hinkali_grill.jpg',name:'Комбо «Мангал-бокс»',w:'1.3 кг · на 3–4 чел',desc:'Шашлык шея + люля из баранины + лаваш + ткемали и сацебели',p:2150,badge:'new',btxt:'СЕТ'},
+  {id:3,cat:['combo'],img:'../assets/hinkali_megrel.jpg',name:'Комбо «Сырный пир»',w:'1.4 кг · на 4-х',desc:'Хачапури по-мегрельски + аджарский + хинкали с сулугуни (5 шт)',p:1890},
+  // Хинкали (6)
+  {id:4,cat:['khin','hits'],img:'../assets/hinkali.jpg',name:'Хинкали с говядиной и свининой',w:'450 г · 5 шт.',desc:'Рубленое мясо, наваристый бульон, свежая кинза и зира',p:550,badge:'hit',btxt:'ХИТ'},
+  {id:5,cat:['khin'],img:'../assets/hinkali.jpg',name:'Хинкали с бараниной и кинзой',w:'450 г · 5 шт.',desc:'Сочная фермерская баранина, горные специи и душистый бульон',p:640},
+  {id:6,cat:['khin','hits'],img:'../assets/hinkali_fried.jpg',name:'Жареные хинкали микс',w:'440 г · 5 шт.',desc:'Хрустящая золотистая корочка + соус мацони с чесноком',p:620,badge:'new',btxt:'НОВОЕ'},
+  {id:7,cat:['khin'],img:'../assets/hinkali.jpg',name:'Хинкали с сыром сулугуни',w:'420 г · 5 шт.',desc:'Нежный тянущийся сыр, сливки и чёрный перец',p:520},
+  {id:8,cat:['khin'],img:'../assets/hinkali_fried.jpg',name:'Жареные хинкали с телятиной',w:'440 г · 5 шт.',desc:'Подаются с зеленью и фирменным острым сацебели',p:650,badge:'hot',btxt:'ОСТРО'},
+  {id:9,cat:['khin'],img:'../assets/hinkali.jpg',name:'Хинкали с курицей и зеленью',w:'430 г · 5 шт.',desc:'Лёгкий диетический бульон, укроп, кинза и чеснок',p:490},
+  // Хачапури (5)
+  {id:10,cat:['hach','hits'],img:'../assets/hinkali_khachapuri.jpg',name:'Хачапури по-аджарски',w:'380 г · из печи',desc:'Фирменная лодочка с сулугуни, сливочным маслом и яйцом',p:590,badge:'hit',btxt:'ХИТ'},
+  {id:11,cat:['hach','hits'],img:'../assets/hinkali_megrel.jpg',name:'Хачапури по-мегрельски',w:'460 г · 28 см',desc:'Двойная порция домашнего сулугуни внутри и румяная корочка сверху',p:650},
+  {id:12,cat:['hach'],img:'../assets/hinkali_megrel.jpg',name:'Хачапури по-имеретински',w:'430 г · 28 см',desc:'Классическая пышная лепёшка с мягким имеретинским сыром',p:560},
+  {id:13,cat:['hach'],img:'../assets/hinkali_khachapuri.jpg',name:'Кубдари с рубленой говядиной',w:'430 г · из печи',desc:'Сванская лепёшка с пряным мясом и сванской солью',p:630,badge:'hot',btxt:'СЫТНО'},
+  {id:14,cat:['hach'],img:'../assets/hinkali_megrel.jpg',name:'Лаваш из тандыра (2 шт)',w:'260 г',desc:'Тёплый ароматный лаваш с тонкой хрустящей корочкой',p:180},
+  // Мангал (3)
+  {id:15,cat:['grill','hits'],img:'../assets/hinkali_grill.jpg',name:'Шашлык из свиной шеи',w:'250 г · на углях',desc:'Маринованный на гранатовом соке с красным луком и лавашом',p:720,badge:'hit',btxt:'ХИТ'},
+  {id:16,cat:['grill'],img:'../assets/hinkali_grill.jpg',name:'Люля-кебаб из барашка',w:'240 г · на углях',desc:'Сочный фарш на мангале, свежая кинза и зёрна граната',p:690},
+  {id:17,cat:['grill'],img:'../assets/hinkali_grill.jpg',name:'Шашлык из куриного филе',w:'240 г · на углях',desc:'Нежное филе в йогуртовом маринаде с пряными травами',p:560},
+  // Супы (2)
+  {id:18,cat:['soup','hits'],img:'../assets/hinkali_kharcho.jpg',name:'Суп Харчо с говядиной',w:'380 г · острый',desc:'Наваристый томатный бульон с рисом, грецким орехом и кинзой',p:490,badge:'hot',btxt:'ОСТРО'},
+  {id:19,cat:['soup'],img:'../assets/hinkali_kharcho.jpg',name:'Чихиртма с домашней курицей',w:'360 г',desc:'Нежный грузинский куриный суп с лимоном и ароматными травами',p:440},
+  // Салаты и закуски (3)
+  {id:20,cat:['salad','hits'],img:'../assets/hinkali_salad.jpg',name:'Тёплый салат с жареным сулугуни',w:'230 г',desc:'Хрустящий сулугуни, черри, руккола, гранат и бальзамик',p:540,badge:'new',btxt:'НОВОЕ'},
+  {id:21,cat:['salad'],img:'../assets/hinkali_pkhali.jpg',name:'Пхали ассорти (3 вида)',w:'240 г',desc:'Шпинат, свёкла и фасоль с грецким орехом и зёрнами граната',p:490},
+  {id:22,cat:['salad'],img:'../assets/hinkali_salad.jpg',name:'Салат Тбилиси с говядиной',w:'240 г',desc:'Томаты, фасоль, сладкий перец, грецкий орех и кинза',p:560},
+  // Напитки и соусы (2)
+  {id:23,cat:['drink'],img:'../assets/hinkali_pkhali.jpg',name:'Соус Ткемали + Сацебели (дуэт)',w:'2 × 50 г',desc:'Фирменный сливовый ткемали и пряный томатный сацебели',p:190},
+  {id:24,cat:['drink'],img:'../assets/hinkali_khachapuri.jpg',name:'Лимонад Натахтари (груша / тархун)',w:'500 мл · стекло',desc:'Оригинальный грузинский лимонад, подаётся охлаждённым',p:240},
 ];
-let curCat='all', mode='delivery', promoPct=0, promoName='';
-const cart={1:1,5:1,13:1};
+const featuredIds=[6,10,18,20];
+let featIdx=0, curCat='all', mode='delivery', promoPct=0, promoCode='';
+const cart={4:1,10:1,24:1};
 const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
-function render(){
-  const showKbju=document.getElementById('kbjuToggle').checked;
-  const list=dishes.filter(d=>curCat==='all'||d.cat===curCat);
-  document.getElementById('menu').innerHTML=list.map(d=>`
-    <div class="dish"><div><strong>${d.name}${d.tag?`<span class="tag">${d.tag}</span>`:''}</strong><p>${d.desc}</p><div style="font-size:11px;color:#7A645F;margin-top:4px">${d.w}${showKbju?` · <b>${d.kbju}/100г</b>`:''}</div></div>
-    <div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:17px;color:#6E1F2A">${fmt(d.p)}</strong>
-    <div class="qty"><button onclick="ch(${d.id},-1)">−</button><span>${cart[d.id]||0}</span><button onclick="ch(${d.id},1)">+</button></div></div></div>`).join('');
-  let sum=0,lines=[];
-  for(const [id,q] of Object.entries(cart)){if(!q)continue;const d=dishes.find(x=>x.id==id);sum+=d.p*q;lines.push(`${d.name} × ${q} — ${fmt(d.p*q)}`);}
-  const pickDisc=mode==='pickup'?sum*0.10:0;
-  const prDisc=(sum-pickDisc)*promoPct/100;
-  const after=sum-pickDisc-prDisc;
-  const zoneFee=+document.getElementById('zoneSel').value;
-  const del=(mode==='pickup'||sum===0||after>=1500)?0:zoneFee;
-  document.getElementById('lines').innerHTML=lines.join('<br>')||'Корзина пуста';
-  document.getElementById('pfill').style.width=Math.min(100,after/15)+'%';
-  document.getElementById('plbl').textContent=mode==='pickup'?'✓ Самовывоз: доставка 0 ₽ и скидка −10%':(after>=1500?'✓ Бесплатная доставка активирована!':`До бесплатной доставки осталось ${fmt(1500-after)}`);
-  document.getElementById('discInfo').textContent=(pickDisc+prDisc)>0?`Экономия: −${fmt(pickDisc+prDisc)} ${promoName?`(${promoName})`:''}`:(del?`Доставка: ${fmt(del)}`:'Доставка: бесплатно');
-  document.getElementById('tot').textContent=fmt(after+del);
+const catNames={all:'Всё меню',hits:'Хиты гостей',combo:'Выгодные комбо',khin:'Хинкали ручной лепки',hach:'Хачапури из печи',grill:'Мангал на углях',soup:'Горячие супы',salad:'Салаты и закуски',drink:'Напитки и соусы'};
+
+function totals(){
+  let sum=0,cnt=0;
+  for(const [id,q] of Object.entries(cart)){
+    if(!q)continue;
+    const d=dishes.find(x=>x.id==id);
+    if(d){sum+=d.p*q;cnt+=q;}
+  }
+  const pickD=mode==='pickup'?sum*0.10:0;
+  const prD=(sum-pickD)*promoPct/100;
+  const after=sum-pickD-prD;
+  const zFee=+document.getElementById('zoneSel').value;
+  const del=(mode==='pickup'||sum===0||after>=1500)?0:zFee;
+  return {sum,cnt,pickD,prD,after,del,total:after+del};
 }
-function ch(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);render();}
-function addCombo(obj){for(const [k,v] of Object.entries(obj))cart[k]=(cart[k]||0)+v;render();toast('Комбо-набор добавлен в корзину!');}
+
+function renderMenu(){
+  const q=document.getElementById('searchBox').value.trim().toLowerCase();
+  const list=dishes.filter(d=>(curCat==='all'||d.cat.includes(curCat))&&(!q||d.name.toLowerCase().includes(q)||d.desc.toLowerCase().includes(q)));
+  document.getElementById('secHeading').textContent=catNames[curCat]||'Меню';
+  document.getElementById('secCount').textContent=`${list.length} ${list.length===1?'блюдо':list.length<5?'блюда':'блюд'}`;
+  document.getElementById('menuGrid').innerHTML=list.map(d=>{
+    const qty=cart[d.id]||0;
+    const btn=qty>0
+      ?`<div class="step-pill"><button onclick="ch(${d.id},-1)">−</button><span>${qty} · ${fmt(d.p*qty)}</span><button onclick="ch(${d.id},1)">+</button></div>`
+      :`<button class="add-pill" onclick="ch(${d.id},1)"><span>${fmt(d.p)}</span><span>+</span></button>`;
+    return `<article class="dcard">
+      <div class="dimg"><img src="${d.img}" alt="${d.name}" loading="lazy">${d.badge?`<span class="badge ${d.badge}">${d.btxt}</span>`:''}</div>
+      <div class="dbody">
+        <div><div class="dtitle">${d.name}</div><div class="dmeta">${d.w}</div><p class="ddesc">${d.desc}</p></div>
+        <div class="dfoot">${btn}</div>
+      </div>
+    </article>`;
+  }).join('')||'<p style="color:#6F6664;padding:24px;grid-column:1/-1;text-align:center">Ничего не найдено по запросу</p>';
+}
+
+function renderFeat(){
+  const d=dishes.find(x=>x.id===featuredIds[featIdx]);
+  document.getElementById('featBox').innerHTML=`
+    <div class="feat-lbl"><span>⭐ Стоит попробовать</span><span>${featIdx+1}/${featuredIds.length}</span></div>
+    <img src="${d.img}" alt="${d.name}">
+    <h3>${d.name}</h3>
+    <p>${d.desc}</p>
+    <button class="dr-order" style="padding:11px" onclick="ch(${d.id},1);toast('Добавлено: ${d.name}')">${fmt(d.p)} · В корзину +</button>
+    <div class="feat-dots">${featuredIds.map((_,i)=>`<button class="${i===featIdx?'active':''}" onclick="featIdx=${i};renderFeat()" aria-label="Слайд ${i+1}"></button>`).join('')}</div>`;
+}
+
+function renderCart(){
+  const t=totals();
+  document.getElementById('hCnt').textContent=t.cnt;
+  document.getElementById('hTot').textContent=fmt(t.total);
+  document.getElementById('mLbl').textContent=`Корзина · ${t.cnt} поз.`;
+  document.getElementById('mTot').textContent=`${fmt(t.total)} →`;
+  document.getElementById('zoneWrap').style.display=mode==='pickup'?'none':'block';
+  document.getElementById('pfill').style.width=Math.min(100,t.after/15)+'%';
+  document.getElementById('plbl').textContent=mode==='pickup'
+    ?'✓ Самовывоз: доставка 0 ₽ и скидка −10%'
+    :(t.after>=1500?'✓ Бесплатная доставка активирована!':`До бесплатной доставки осталось ${fmt(1500-t.after)}`);
+  document.getElementById('drSub').textContent=`${(t.pickD+t.prD)>0?'−'+fmt(t.pickD+t.prD)+' ':' '}${t.del?('доставка '+fmt(t.del)):'доставка 0 ₽'}`;
+  document.getElementById('drTot').textContent=fmt(t.total);
+  const rows=[];
+  for(const [id,q] of Object.entries(cart)){
+    if(!q)continue;
+    const d=dishes.find(x=>x.id==id);
+    rows.push(`<div class="c-item"><img src="${d.img}" alt="${d.name}"><div><strong>${d.name}</strong><small>${d.w} · ${fmt(d.p*q)}</small></div><div class="c-step"><button onclick="ch(${d.id},-1)">−</button><b>${q}</b><button onclick="ch(${d.id},1)">+</button></div></div>`);
+  }
+  document.getElementById('drItems').innerHTML=rows.join('')||'<p style="color:#6F6664;padding:18px 0;text-align:center">Корзина пока пуста — добавьте блюда из меню!</p>';
+}
+
+function ch(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);renderMenu();renderCart();}
+function filterCat(c){curCat=c;document.querySelectorAll('#catPills .pill').forEach(p=>p.classList.toggle('active',p.dataset.c===c));renderMenu();}
+function setMode(m){
+  mode=m;
+  document.querySelectorAll('#hdrMode button,#drMode button').forEach(b=>b.classList.toggle('active',b.dataset.m===m));
+  renderCart();
+}
+function quickPromo(code){document.getElementById('promoIn').value=code;applyPromo();openCart();}
 function applyPromo(){
-  const c=document.getElementById('promo').value.trim().toUpperCase();
-  if(c==='TBILISI10'){promoPct=10;promoName='TBILISI10';toast('Промокод TBILISI10 активирован (−10%)!');}
-  else if(c==='FIRST15'){promoPct=15;promoName='FIRST15';toast('Промокод FIRST15 активирован (−15%)!');}
-  else{promoPct=0;promoName='';toast('Попробуйте промокоды TBILISI10 или FIRST15');}
-  render();
+  const c=document.getElementById('promoIn').value.trim().toUpperCase();
+  if(c==='FIRST15'){promoPct=15;promoCode=c;toast('Промокод FIRST15 применён (−15%)!');}
+  else if(c==='TBILISI10'){promoPct=10;promoCode=c;toast('Промокод TBILISI10 применён (−10%)!');}
+  else{promoPct=0;promoCode='';toast('Попробуйте FIRST15 или TBILISI10');}
+  renderCart();
 }
-document.querySelectorAll('#catTabs .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#catTabs .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');curCat=b.dataset.c;render();});
-document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode button').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.m;render();});
-document.getElementById('zoneSel').onchange=render;
-document.getElementById('kbjuToggle').onchange=render;
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3000);}
-function go(){toast(`Заказ на ${document.getElementById('tot').textContent} передан на кухню!`);}
-render();
+function openCart(){document.getElementById('drBg').classList.add('open');document.getElementById('drawer').classList.add('open');}
+function closeCart(){document.getElementById('drBg').classList.remove('open');document.getElementById('drawer').classList.remove('open');}
+function submitOrder(){
+  const t=totals(); if(!t.cnt){toast('Добавьте хотя бы одно блюдо');return;}
+  const nm=document.getElementById('cName').value.trim()||'Гость';
+  const ph=document.getElementById('cPhone').value.trim();
+  if(ph.replace(/\D/g,'').length<10){toast('Укажите корректный номер телефона');return;}
+  closeCart();
+  toast(`Заказ на ${fmt(t.total)} принят, ${nm}! Кухня уже начала готовить.`);
+}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',3200);}
+
+document.querySelectorAll('#catPills .pill').forEach(p=>p.onclick=()=>filterCat(p.dataset.c));
+document.querySelectorAll('#hdrMode button,#drMode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+document.getElementById('searchBox').oninput=renderMenu;
+document.getElementById('zoneSel').onchange=renderCart;
+setInterval(()=>{featIdx=(featIdx+1)%featuredIds.length;renderFeat();},5500);
+renderMenu(); renderFeat(); renderCart();
 </script>
 </body>
 </html>
