@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Хинкали &amp; Тесто — Грузинская кухня, комбо-наборы и доставка</title>
+<style>
+:root{--bg:#FFF9F2;--card:#FFFFFF;--wine:#6E1F2A;--wine2:#8A2937;--gold:#D99B26;--ink:#2A1A17;--muted:#7A645F;--border:#EEDFCF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.bar{background:var(--wine);color:#FFF9F2;font-size:12px;text-align:center;padding:8px 16px}
+.bar a{color:#FCD34D;font-weight:700;text-decoration:none;margin-right:10px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 24px 80px}
+header{display:flex;justify-content:space-between;align-items:center;height:76px;border-bottom:1px solid var(--border);margin-bottom:24px;gap:14px;flex-wrap:wrap}
+.logo{font-family:Georgia,serif;font-size:24px;font-weight:700;color:var(--wine)}
+nav{display:flex;gap:18px;font-size:13px;font-weight:600;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center;margin-bottom:32px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+h1{font-family:Georgia,serif;font-size:clamp(32px,4.2vw,50px);line-height:1.05;color:var(--wine);margin-bottom:12px}
+h2{font-family:Georgia,serif;font-size:clamp(24px,3vw,30px);color:var(--wine);margin-bottom:8px}
+.hero img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px;box-shadow:0 16px 40px rgba(110,31,42,.15)}
+.eta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.eta div{background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 16px;font-size:12px}
+.eta strong{display:block;font-size:16px;color:var(--wine)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tab{padding:9px 15px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+.tab.active{background:var(--wine);color:#FFF9F2;border-color:var(--wine)}
+.layout{display:grid;grid-template-columns:1.38fr .62fr;gap:22px;align-items:start;margin-bottom:44px}
+@media(max-width:920px){.layout{grid-template-columns:1fr}}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:600px){.menu{grid-template-columns:1fr}}
+.dish{background:#fff;border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.dish .tag{display:inline-block;padding:2px 8px;border-radius:999px;background:#FDEEE8;color:var(--wine);font-size:10px;font-weight:700;margin-left:6px}
+.dish p{font-size:12px;color:var(--muted);margin-top:4px}
+.cart{background:var(--wine);color:#FFF9F2;border-radius:24px;padding:22px;position:sticky;top:16px}
+.cart label{display:block;font-size:11px;opacity:.8;margin:10px 0 4px}
+.cart select,.cart input{width:100%;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:12px}
+.cart select option{color:var(--ink)}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.mode button{padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.mode button.active{background:var(--gold);color:#2A1A17;border-color:var(--gold)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--bg);font-weight:700;cursor:pointer;color:var(--wine)}
+.btn{width:100%;padding:13px;border-radius:999px;background:var(--gold);color:#2A1A17;font-weight:800;border:none;cursor:pointer;font-size:14px;margin-top:12px}
+.prog{height:8px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.combos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:44px}
+@media(max-width:800px){.combos{grid-template-columns:1fr}}
+.combo{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:40px}
+@media(max-width:800px){.zones{grid-template-columns:1fr}}
+.zcard{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;font-size:13px}
+details{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;font-size:14px;cursor:pointer}
+details p{margin-top:8px;font-size:13px;color:var(--muted)}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--wine);color:#fff;padding:14px 20px;border-radius:14px;font-weight:600;display:none;z-index:50}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../index.html">← В портфолио</a> Хинкали &amp; Тесто · 16 блюд по 5 категориям + комбо-наборы + самовывоз −10% + промокоды + зоны доставки</div>
+<div class="wrap">
+  <header>
+    <div class="logo">Хинкали &amp; Тесто</div>
+    <nav><a href="#combos">Комбо</a><a href="#menuSec">Меню</a><a href="#zones">Зоны доставки</a><a href="#faq">FAQ</a></nav>
+    <span style="font-size:12px;color:var(--muted)">Ежедневно 11:00–23:00 · ★ 4.9</span>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Горячие хинкали и хачапури прямо из печи к вашему столу</h1>
+      <p style="color:var(--muted);font-size:15px;line-height:1.55">Лепим вручную каждые 2 часа, печём в настоящей каменной печи. Заказывайте напрямую на сайте — без наценок агрегаторов, со скидкой <b>−10%</b> на самовывоз и бесплатной доставкой от 1 500 ₽.</p>
+      <div class="eta">
+        <div><strong>5 мин</strong>приём заказа</div>
+        <div><strong>20 мин</strong>печь и лепка</div>
+        <div><strong>20 мин</strong>термосумка 72°C</div>
+        <div><strong>−10%</strong>на самовывоз</div>
+      </div>
+    </div>
+    <img src="../assets/hinkali.jpg" alt="Грузинская кухня Хинкали и Тесто">
+  </section>
+
+  <section id="combos">
+    <h2>Выгодные комбо-наборы</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Экономия до 22% на ужин вдвоём, семью или офис.</p>
+    <div class="combos">
+      <div class="combo" style="overflow:hidden;padding:0"><img src="../assets/hinkali_khachapuri.jpg" alt="Хачапури по-аджарски" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block"><div style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;flex:1"><div><strong>«Тбилисский вечер» (на 2-х)</strong><p style="font-size:12px;color:var(--muted);margin-top:4px">Хинкали говядина (5 шт) + Хачапури по-аджарски + 2 лимонада Натахтари</p></div><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--wine);font-size:18px">1 390 ₽</b><button class="tab active" onclick="addCombo({1:1,5:1,13:2})">+ В заказ</button></div></div></div>
+      <div class="combo" style="overflow:hidden;padding:0"><img src="../assets/hinkali.jpg" alt="Большое грузинское застолье" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block"><div style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;flex:1"><div><strong>«Большое застолье» (на 4-х)</strong><p style="font-size:12px;color:var(--muted);margin-top:4px">Хинкали микс (10 шт) + Хачапури по-мегрельски + Шашлык + Салат с сулугуни</p></div><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--wine);font-size:18px">2 890 ₽</b><button class="tab active" onclick="addCombo({1:1,2:1,6:1,9:1,11:1})">+ В заказ</button></div></div></div>
+      <div class="combo" style="overflow:hidden;padding:0"><img src="../assets/hinkali_grill.jpg" alt="Шашлык и люля-кебаб на углях" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block"><div style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;flex:1"><div><strong>«Мангал-бокс» (на компанию)</strong><p style="font-size:12px;color:var(--muted);margin-top:4px">Шашлык свиной + Люля-кебаб + Овощи на углях + Ткемали и Сацебели</p></div><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--wine);font-size:18px">2 150 ₽</b><button class="tab active" onclick="addCombo({9:1,10:1,15:1,16:1})">+ В заказ</button></div></div></div>
+    </div>
+  </section>
+
+  <section id="menuSec">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h2>Меню кухни (16 позиций)</h2>
+      <label style="font-size:12px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:6px"><input type="checkbox" id="kbjuToggle"> Показывать КБЖУ</label>
+    </div>
+    <div class="tabs" id="catTabs">
+      <button class="tab active" data-c="all">Все (16)</button>
+      <button class="tab" data-c="khin">Хинкали</button>
+      <button class="tab" data-c="hach">Хачапури и выпечка</button>
+      <button class="tab" data-c="grill">Мангал</button>
+      <button class="tab" data-c="salad">Салаты и закуски</button>
+      <button class="tab" data-c="drink">Напитки и соусы</button>
+    </div>
+
+    <div class="layout">
+      <div class="menu" id="menu"></div>
+      <div class="cart">
+        <div class="mode">
+          <button class="active" data-m="delivery">Доставка</button>
+          <button data-m="pickup">Самовывоз −10%</button>
+        </div>
+        <div id="lines" style="font-size:12px;margin:8px 0;line-height:1.55;max-height:160px;overflow:auto"></div>
+        <div class="prog"><i id="pfill" style="width:76%"></i></div>
+        <div style="font-size:11px;opacity:.9" id="plbl">До бесплатной доставки осталось 360 ₽</div>
+
+        <label>Зона доставки</label>
+        <select id="zoneSel">
+          <option value="250" data-t="35–45 мин">Центр / ТТК (250 ₽ · 35–45 мин)</option>
+          <option value="320" data-t="45–55 мин">ЗАО / ЮЗАО (320 ₽ · 45–55 мин)</option>
+          <option value="450" data-t="55–70 мин">За МКАД до 7 км (450 ₽ · 55–70 мин)</option>
+        </select>
+
+        <label>Приготовление / приборы</label>
+        <select id="prepSel">
+          <option>Как можно быстрее · 2 комплекта приборов</option>
+          <option>К 19:00 · 4 комплекта приборов</option>
+          <option>К 20:30 · без приборов (эко)</option>
+        </select>
+
+        <label>Промокод (попробуйте TBILISI10 или FIRST15)</label>
+        <div style="display:flex;gap:6px">
+          <input id="promo" placeholder="TBILISI10">
+          <button onclick="applyPromo()" style="padding:0 12px;border-radius:10px;border:none;background:var(--gold);font-weight:800;cursor:pointer;font-size:12px">OK</button>
+        </div>
+
+        <div style="font-size:12px;opacity:.85;margin-top:10px" id="discInfo"></div>
+        <div style="font-size:32px;font-weight:800;color:var(--gold);margin-top:4px" id="tot">1 390 ₽</div>
+        <button class="btn" onclick="go()">Оформить заказ →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="zones">
+    <h2>Зоны и условия доставки</h2>
+    <div class="zones">
+      <div class="zcard"><strong>Зелёная зона (до 4 км)</strong><p style="color:var(--muted);margin-top:4px">Среднее время: <b>35–45 мин</b>. Бесплатно от 1 500 ₽.</p></div>
+      <div class="zcard"><strong>Жёлтая зона (4–8 км)</strong><p style="color:var(--muted);margin-top:4px">Среднее время: <b>45–55 мин</b>. Бесплатно от 2 200 ₽.</p></div>
+      <div class="zcard"><strong>Самовывоз из пекарни</strong><p style="color:var(--muted);margin-top:4px">Готово за <b>20 мин</b>. Скидка <b>−10%</b> на всё меню.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Частые вопросы</h2>
+    <details open><summary>Как хинкали доезжают горячими?</summary><p>Упаковываем в фольгированные термобоксы и везём в сумках с подогревом 72°C. Бульон внутри сохраняется полностью.</p></details>
+    <details><summary>Есть ли жареные хинкали или без свинины?</summary><p>Да, в меню есть хинкали с бараниной, с курицей, с сыром сулугуни и грибами. По желанию поджарим любую порцию до золотистой корочки.</p></details>
+    <details><summary>Какие промокоды действуют прямо сейчас?</summary><p><b>TBILISI10</b> даёт скидку −10% на любой заказ, <b>FIRST15</b> — скидку −15% на первый заказ через сайт.</p></details>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const dishes=[
+  {id:1,cat:'khin',name:'Хинкали с говядиной и свининой (5 шт)',w:'450 г',kbju:'245 ккал',desc:'Фермерское мясо, кинза, зира',p:550,tag:'ХИТ'},
+  {id:2,cat:'khin',name:'Хинкали с бараниной и кинзой (5 шт)',w:'450 г',kbju:'268 ккал',desc:'Рубленая баранина, наваристый бульон',p:640},
+  {id:3,cat:'khin',name:'Хинкали с сыром сулугуни (5 шт)',w:'420 г',kbju:'275 ккал',desc:'Нежный тянущийся сыр, сливки',p:520},
+  {id:4,cat:'khin',name:'Жареные хинкали микс (5 шт)',w:'440 г',kbju:'310 ккал',desc:'Хрустящая корочка + соус мацони',p:620,tag:'НОВОЕ'},
+  {id:5,cat:'hach',name:'Хачапури по-аджарски',w:'380 г',kbju:'295 ккал',desc:'Лодочка с сулугуни, маслом и яйцом',p:590,tag:'ХИТ'},
+  {id:6,cat:'hach',name:'Хачапури по-мегрельски',w:'460 г',kbju:'315 ккал',desc:'Двойная порция сыра внутри и сверху',p:650},
+  {id:7,cat:'hach',name:'Кубдари с рубленой говядиной',w:'430 г',kbju:'290 ккал',desc:'Сванские специи, тонкое тесто',p:630},
+  {id:8,cat:'hach',name:'Лаваш из тандыра (2 шт)',w:'260 г',kbju:'230 ккал',desc:'Тёплый, с хрустящей корочкой',p:180},
+  {id:9,cat:'grill',name:'Шашлык из свиной шеи на углях',w:'250 г',kbju:'285 ккал',desc:'Подаётся с маринованным луком',p:720},
+  {id:10,cat:'grill',name:'Люля-кебаб из барашка',w:'240 г',kbju:'270 ккал',desc:'На углях с тонким лавашом',p:690},
+  {id:11,cat:'salad',name:'Тёплый салат с жареным сулугуни',w:'230 г',kbju:'195 ккал',desc:'Томаты, руккола, соус гранат',p:540},
+  {id:12,cat:'salad',name:'Пхали ассорти (шпинат, свёкла, фасоль)',w:'240 г',kbju:'175 ккал',desc:'Грецкий орех, зерна граната',p:490},
+  {id:13,cat:'drink',name:'Лимонад Натахтари (груша / тархун)',w:'500 мл',kbju:'42 ккал',desc:'Оригинал из Грузии, стекло',p:240},
+  {id:14,cat:'drink',name:'Морс домашний из облепихи',w:'500 мл',kbju:'38 ккал',desc:'Свежая ягода, минимум сахара',p:220},
+  {id:15,cat:'drink',name:'Соус Ткемали красный / зелёный',w:'50 г',kbju:'55 ккал',desc:'Алыча, чеснок, горные травы',p:110},
+  {id:16,cat:'drink',name:'Соус Сацебели фирменный',w:'50 г',kbju:'60 ккал',desc:'Томаты, кинза, хмели-сунели',p:110},
+];
+let curCat='all', mode='delivery', promoPct=0, promoName='';
+const cart={1:1,5:1,13:1};
+const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+function render(){
+  const showKbju=document.getElementById('kbjuToggle').checked;
+  const list=dishes.filter(d=>curCat==='all'||d.cat===curCat);
+  document.getElementById('menu').innerHTML=list.map(d=>`
+    <div class="dish"><div><strong>${d.name}${d.tag?`<span class="tag">${d.tag}</span>`:''}</strong><p>${d.desc}</p><div style="font-size:11px;color:#7A645F;margin-top:4px">${d.w}${showKbju?` · <b>${d.kbju}/100г</b>`:''}</div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:17px;color:#6E1F2A">${fmt(d.p)}</strong>
+    <div class="qty"><button onclick="ch(${d.id},-1)">−</button><span>${cart[d.id]||0}</span><button onclick="ch(${d.id},1)">+</button></div></div></div>`).join('');
+  let sum=0,lines=[];
+  for(const [id,q] of Object.entries(cart)){if(!q)continue;const d=dishes.find(x=>x.id==id);sum+=d.p*q;lines.push(`${d.name} × ${q} — ${fmt(d.p*q)}`);}
+  const pickDisc=mode==='pickup'?sum*0.10:0;
+  const prDisc=(sum-pickDisc)*promoPct/100;
+  const after=sum-pickDisc-prDisc;
+  const zoneFee=+document.getElementById('zoneSel').value;
+  const del=(mode==='pickup'||sum===0||after>=1500)?0:zoneFee;
+  document.getElementById('lines').innerHTML=lines.join('<br>')||'Корзина пуста';
+  document.getElementById('pfill').style.width=Math.min(100,after/15)+'%';
+  document.getElementById('plbl').textContent=mode==='pickup'?'✓ Самовывоз: доставка 0 ₽ и скидка −10%':(after>=1500?'✓ Бесплатная доставка активирована!':`До бесплатной доставки осталось ${fmt(1500-after)}`);
+  document.getElementById('discInfo').textContent=(pickDisc+prDisc)>0?`Экономия: −${fmt(pickDisc+prDisc)} ${promoName?`(${promoName})`:''}`:(del?`Доставка: ${fmt(del)}`:'Доставка: бесплатно');
+  document.getElementById('tot').textContent=fmt(after+del);
+}
+function ch(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);render();}
+function addCombo(obj){for(const [k,v] of Object.entries(obj))cart[k]=(cart[k]||0)+v;render();toast('Комбо-набор добавлен в корзину!');}
+function applyPromo(){
+  const c=document.getElementById('promo').value.trim().toUpperCase();
+  if(c==='TBILISI10'){promoPct=10;promoName='TBILISI10';toast('Промокод TBILISI10 активирован (−10%)!');}
+  else if(c==='FIRST15'){promoPct=15;promoName='FIRST15';toast('Промокод FIRST15 активирован (−15%)!');}
+  else{promoPct=0;promoName='';toast('Попробуйте промокоды TBILISI10 или FIRST15');}
+  render();
+}
+document.querySelectorAll('#catTabs .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#catTabs .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');curCat=b.dataset.c;render();});
+document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode button').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.m;render();});
+document.getElementById('zoneSel').onchange=render;
+document.getElementById('kbjuToggle').onchange=render;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3000);}
+function go(){toast(`Заказ на ${document.getElementById('tot').textContent} передан на кухню!`);}
+render();
+</script>
+</body>
+</html>

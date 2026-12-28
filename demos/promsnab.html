@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ПромСнаб Опт — Корпоративный B2B-каталог, расчёт логистики и КП</title>
+<style>
+:root{--bg:#F2F5F9;--card:#FFFFFF;--navy:#0F2942;--navy2:#193A5C;--amber:#F59E0B;--ink:#0F172A;--muted:#64748B;--border:#D8E0EA;--green:#059669}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.bar{background:var(--navy);color:#fff;font-size:12px;text-align:center;padding:8px 16px}
+.bar a{color:#FCD34D;font-weight:700;text-decoration:none;margin-right:10px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px 80px}
+header{display:flex;justify-content:space-between;align-items:center;min-height:74px;border-bottom:1px solid var(--border);margin-bottom:20px;flex-wrap:wrap;gap:12px;padding:10px 0}
+.logo{font-weight:900;color:var(--navy);font-size:20px;letter-spacing:-.02em}
+.logo span{color:var(--amber)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;background:var(--navy);color:#fff;border-radius:22px;overflow:hidden;margin-bottom:24px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.hero-txt{padding:32px}
+.hero img{width:100%;height:100%;min-height:240px;object-fit:cover;display:block}
+.tier-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 6px}
+.tbox{background:var(--navy2);border-radius:10px;padding:10px 6px;font-size:11px;text-align:center;border:1px solid #2A527A}
+.tbox.on{background:var(--amber);color:var(--navy);font-weight:800;border-color:var(--amber)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:9px 15px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.layout{display:grid;grid-template-columns:1.38fr .62fr;gap:20px;align-items:start;margin-bottom:44px}
+@media(max-width:920px){.layout{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--border);gap:10px;flex-wrap:wrap}
+.row:last-child{border-bottom:none}
+.sku{font-size:11px;color:var(--muted);margin-top:2px}
+.stock{display:inline-block;padding:2px 7px;border-radius:6px;background:#ECFDF5;color:var(--green);font-weight:700;font-size:10px;margin-left:6px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--bg);font-weight:700;cursor:pointer}
+.kp{background:#fff;border:2px solid var(--navy);border-radius:18px;padding:22px;position:sticky;top:16px}
+.kp label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin:12px 0 5px}
+.kp select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);font-size:12px}
+.sum-line{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:4px 0}
+.btn{width:100%;padding:13px;border-radius:10px;background:var(--amber);color:var(--navy);font-weight:800;border:none;cursor:pointer;font-size:13px;margin-top:10px}
+.btn.sec{background:var(--bg);color:var(--navy);border:1px solid var(--border)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+@media(max-width:820px){.info-grid{grid-template-columns:1fr}}
+.icard{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px}
+.icard h3{font-size:16px;color:var(--navy);margin-bottom:6px}
+.icard p{font-size:13px;color:var(--muted)}
+details{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;font-size:14px;cursor:pointer}
+details p{margin-top:8px;font-size:13px;color:var(--muted)}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--navy);color:#fff;padding:14px 20px;border-radius:12px;font-weight:600;display:none;z-index:50}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../index.html">← В портфолио</a> ПромСнаб Опт · B2B-портал на 15 SKU + фильтры категорий + расчёт НДС/веса/доставки + скачивание КП (.CSV)</div>
+<div class="wrap">
+  <header>
+    <div class="logo">ПРОМСНАБ <span>ОПТ</span></div>
+    <input id="q" placeholder="Поиск по артикулу (PS-...) или названию..." style="padding:10px 14px;border-radius:10px;border:1px solid var(--border);min-width:280px;flex:1;max-width:420px">
+    <div style="font-size:12px;color:var(--muted)">Склад Москва · Отгрузка в день оплаты</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-txt">
+      <h1 style="font-size:clamp(26px,3.5vw,38px);line-height:1.08;margin-bottom:10px">Снабжение строек и предприятий за 24 часа со склада</h1>
+      <p style="color:#CBD5E1;font-size:14px">Сертификаты ГОСТ на каждую партию, работа по ЭДО (Диадок / СБИС), авторасчёт оптовой скидки, веса, НДС 20% и отсрочки платежа до 30 дней.</p>
+      <div class="tier-bar" id="tiers">
+        <div class="tbox">до 50 000 ₽<br><b>База</b></div>
+        <div class="tbox">от 50 000 ₽<br><b>−8%</b></div>
+        <div class="tbox">от 150 000 ₽<br><b>−12%</b></div>
+        <div class="tbox">от 300 000 ₽<br><b>−15%</b></div>
+      </div>
+    </div>
+    <img src="../assets/promsnab.jpg" alt="Склад ПромСнаб Опт">
+  </section>
+
+  <div class="tabs" id="catTabs">
+    <button class="tab active" data-c="all">Все позиции (15)</button>
+    <button class="tab" data-c="fast">Крепёж</button>
+    <button class="tab" data-c="ppe">СИЗ и спецодежда</button>
+    <button class="tab" data-c="elec">Электрика и свет</button>
+    <button class="tab" data-c="camp">Оснащение объектов</button>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px">
+    <div style="background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden">
+      <img src="../assets/promsnab_fasteners.jpg" alt="Склад крепежа, СИЗ и кабеля" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">
+      <div style="padding:12px 15px;font-size:12px"><b>Адресное хранение · 3 200+ SKU</b> — быстрая комплектация крепежа, кабеля и СИЗ.</div>
+    </div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden">
+      <img src="../assets/promsnab.jpg" alt="Паллетный склад ПромСнаб Опт" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">
+      <div style="padding:12px 15px;font-size:12px"><b>Склад класса A в Москве</b> — постоянный неснижаемый запас под тендеры.</div>
+    </div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:18px;overflow:hidden">
+      <img src="../assets/promsnab_delivery.png" alt="Погрузка паллет в грузовик" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">
+      <div style="padding:12px 15px;font-size:12px"><b>Отгрузка в день оплаты</b> — свой автопарк, гидроборт и пропуска в центр.</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="card" id="cat"></div>
+    <div class="kp">
+      <div style="font-size:12px;color:var(--muted);font-weight:700">КАЛЬКУЛЯТОР КП</div>
+      <div style="font-size:32px;font-weight:900;color:var(--navy);margin:4px 0" id="kpTot">0 ₽</div>
+      <div style="font-size:12px;color:var(--green);font-weight:700;margin-bottom:8px" id="kpSub">Скидка: 0%</div>
+
+      <label>Регион и способ доставки</label>
+      <select id="shipSel">
+        <option value="0" data-days="сегодня">Самовывоз со склада (0 ₽)</option>
+        <option value="2900" data-days="1 раб. день" selected>Москва / МО, Газель (2 900 ₽)</option>
+        <option value="5400" data-days="2–3 раб. дня">СПб / ЦФО, ТК Деловые Линии (5 400 ₽)</option>
+        <option value="9800" data-days="4–7 раб. дней">Регионы РФ, сборный груз (9 800 ₽)</option>
+      </select>
+
+      <label>Условия оплаты</label>
+      <select id="paySel">
+        <option value="-0.03">Предоплата 100% (скидка ещё −3%)</option>
+        <option value="0" selected>Безнал с НДС 20% (стандарт)</option>
+        <option value="0.04">Отсрочка платежа 30 дней (+4%)</option>
+      </select>
+
+      <div style="border-top:1px dashed var(--border);margin:12px 0;padding-top:10px">
+        <div class="sum-line"><span>Товаров / общий вес</span><b id="kpWeight">0 кг</b></div>
+        <div class="sum-line"><span>В т.ч. НДС 20%</span><b id="kpVat">0 ₽</b></div>
+        <div class="sum-line"><span>Доставка и срок</span><b id="kpShip">2 900 ₽</b></div>
+      </div>
+
+      <div id="kpList" style="font-size:11px;color:var(--ink);line-height:1.55;max-height:140px;overflow:auto;background:var(--bg);padding:10px;border-radius:8px"></div>
+      <button class="btn" onclick="downloadKp()">Скачать КП в Excel (.CSV) ↓</button>
+      <button class="btn sec" onclick="go()">Отправить заявку менеджеру в Битрикс24</button>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="icard"><h3>Сертификаты ГОСТ и паспорта</h3><p>Каждая поставка комплектуется паспортами качества, сертификатами соответствия и УПД по ЭДО (Диадок / СБИС).</p></div>
+    <div class="icard"><h3>Собственный автопарк 12 машин</h3><p>Доставляем от 50 кг до 20 тонн с гидробортом и пропуском в центр Москвы (МКАД / ТТК / СК).</p></div>
+    <div class="icard"><h3>Персональный менеджер и тендеры</h3><p>Подготовка документов под 44-ФЗ и 223-ФЗ, резервирование остатков на складе на 5 рабочих дней.</p></div>
+  </div>
+
+  <h2 style="font-size:24px;color:var(--navy);margin-bottom:14px">Частые вопросы по оптовым поставкам</h2>
+  <details open><summary>Как получить отсрочку платежа 30 дней?</summary><p>После 2 успешных отгрузок по предоплате проводим экспресс-проверку ИНН за 15 минут и открываем кредитный лимит до 1 500 000 ₽.</p></details>
+  <details><summary>Можно ли вернуть неиспользованные остатки со стройки?</summary><p>Да, принимаем возврат целых заводских упаковок в течение 30 календарных дней с полным зачётом суммы в счёт новых заказов.</p></details>
+  <details><summary>Работаете ли вы с НДС?</summary><p>Да, все цены в каталоге уже включают НДС 20%. Итоговый НДС автоматически выделяется в калькуляторе КП и в счёте.</p></details>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const items=[
+  {id:'PS-101',cat:'fast',name:'Саморез кровельный 4.8×35 (уп. 250 шт)',p:890,w:1.6,st:'140 уп.'},
+  {id:'PS-102',cat:'fast',name:'Анкер клиновой М10×100 (уп. 50 шт)',p:1650,w:3.2,st:'85 уп.'},
+  {id:'PS-103',cat:'fast',name:'Шпилька резьбовая М12×1000 оцинк. (10 шт)',p:1420,w:7.4,st:'120 уп.'},
+  {id:'PS-104',cat:'fast',name:'Дюбель фасадный 10×120 (уп. 100 шт)',p:1290,w:2.1,st:'210 уп.'},
+  {id:'PS-201',cat:'ppe',name:'Каска строительная защитная (10 шт)',p:3200,w:4.1,st:'64 уп.'},
+  {id:'PS-202',cat:'ppe',name:'Перчатки с нитриловым обливом (100 пар)',p:4400,w:6.5,st:'92 уп.'},
+  {id:'PS-203',cat:'ppe',name:'Костюм рабочий смесовый (5 компл.)',p:7900,w:6.0,st:'48 уп.'},
+  {id:'PS-204',cat:'ppe',name:'Ботинки с металлоподноском (5 пар)',p:11500,w:7.8,st:'30 уп.'},
+  {id:'PS-301',cat:'elec',name:'Кабель ВВГнг-LS 3×2.5 ГОСТ (бухта 100 м)',p:12800,w:14.2,st:'26 бухт'},
+  {id:'PS-302',cat:'elec',name:'Прожектор светодиодный IP65 100W (4 шт)',p:6400,w:5.6,st:'42 уп.'},
+  {id:'PS-303',cat:'elec',name:'Щит распределительный ЩРН-24 IP54',p:3950,w:4.3,st:'19 шт.'},
+  {id:'PS-304',cat:'elec',name:'Удлинитель силовой на катушке 50 м',p:4890,w:7.1,st:'33 шт.'},
+  {id:'PS-401',cat:'camp',name:'Кровать двухъярусная металлическая',p:8900,w:32,st:'44 шт.'},
+  {id:'PS-402',cat:'camp',name:'Матрас ватный 190×80 (комплект 5 шт)',p:6750,w:24,st:'38 уп.'},
+  {id:'PS-403',cat:'camp',name:'Шкаф металлический 2-секционный для одежды',p:11200,w:38,st:'16 шт.'},
+];
+let curCat='all';
+const cart={'PS-401':4,'PS-202':4,'PS-301':2};
+const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+function getTotals(){
+  let sum=0,weight=0,qtySum=0,lines=[],csvRows=[];
+  for(const [id,qty] of Object.entries(cart)){
+    if(!qty)continue;
+    const it=items.find(x=>x.id===id);
+    sum+=it.p*qty; weight+=it.w*qty; qtySum+=qty;
+    lines.push(`${id} × ${qty} — ${fmt(it.p*qty)}`);
+    csvRows.push(`${id};${it.name};${qty};${it.p};${it.p*qty}`);
+  }
+  const discPct=sum>=300000?15:sum>=150000?12:sum>=50000?8:0;
+  const shipSel=document.getElementById('shipSel');
+  const ship=+shipSel.value;
+  const shipDays=shipSel.options[shipSel.selectedIndex].dataset.days;
+  const payK=+document.getElementById('paySel').value;
+  const afterDisc=sum*(1-discPct/100);
+  const total=afterDisc*(1+payK)+ship;
+  return {sum,weight,qtySum,lines,csvRows,discPct,ship,shipDays,total};
+}
+function render(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const list=items.filter(i=>(curCat==='all'||i.cat===curCat)&&(!q||i.name.toLowerCase().includes(q)||i.id.toLowerCase().includes(q)));
+  document.getElementById('cat').innerHTML=list.map(i=>`
+    <div class="row"><div><strong>${i.name}</strong><div class="sku">${i.id} · вес ${i.w} кг <span class="stock">В наличии: ${i.st}</span></div></div>
+    <div style="display:flex;align-items:center;gap:14px"><b>${fmt(i.p)}</b><div class="qty"><button onclick="ch('${i.id}',-1)">−</button><span>${cart[i.id]||0}</span><button onclick="ch('${i.id}',1)">+</button></div></div></div>`).join('')||'<p style="color:#64748B;padding:20px;text-align:center">Ничего не найдено</p>';
+  const t=getTotals();
+  document.querySelectorAll('#tiers .tbox').forEach((el,i)=>el.classList.toggle('on',(t.discPct===0&&i===0)||(t.discPct===8&&i===1)||(t.discPct===12&&i===2)||(t.discPct===15&&i===3)));
+  document.getElementById('kpTot').textContent=fmt(t.total);
+  document.getElementById('kpSub').textContent=`Оптовая скидка: ${t.discPct}% (−${fmt(t.sum*t.discPct/100)})`;
+  document.getElementById('kpWeight').textContent=`${t.qtySum} поз. · ${t.weight.toFixed(1)} кг`;
+  document.getElementById('kpVat').textContent=fmt(t.total*20/120);
+  document.getElementById('kpShip').textContent=`${fmt(t.ship)} (${t.shipDays})`;
+  document.getElementById('kpList').innerHTML=t.lines.join('<br>')||'Добавьте позиции из каталога';
+}
+function ch(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);render();}
+document.querySelectorAll('#catTabs .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#catTabs .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');curCat=b.dataset.c;render();});
+document.getElementById('q').oninput=render;
+document.getElementById('shipSel').onchange=render;
+document.getElementById('paySel').onchange=render;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3200);}
+function go(){toast('Заявка на КП '+document.getElementById('kpTot').textContent+' передана в Битрикс24!');}
+function downloadKp(){
+  const t=getTotals();
+  const csv='\uFEFFАртикул;Наименование;Кол-во;Цена;Сумма\n'+t.csvRows.join('\n')+`\nИТОГО с учётом скидки и доставки;;;;${Math.round(t.total)}`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='KP_PromSnab_Opt.csv';a.click();
+  toast('Файл KP_PromSnab_Opt.csv скачан!');
+}
+render();
+</script>
+</body>
+</html>

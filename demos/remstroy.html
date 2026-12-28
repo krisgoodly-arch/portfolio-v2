@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>РемСтрой 360 — Архитектурный ремонт квартир, смета и объекты</title>
+<style>
+:root{--bg:#F6F1EA;--card:#FFFFFF;--sand:#EBE2D4;--ink:#221F1C;--muted:#6E655B;--terra:#C85A32;--border:#DDD2C2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.bar{background:var(--ink);color:#F6F1EA;font-size:12px;text-align:center;padding:8px 16px}
+.bar a{color:#F2B8A2;font-weight:700;text-decoration:none;margin-right:10px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px 80px}
+header{display:flex;justify-content:space-between;align-items:center;height:76px;border-bottom:1px solid var(--border);margin-bottom:28px;gap:14px;flex-wrap:wrap}
+.logo{font-family:Georgia,serif;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.logo span{color:var(--terra)}
+nav{display:flex;gap:18px;font-size:13px;font-weight:600;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none}
+.cta{background:var(--terra);color:#fff;padding:11px 22px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:600;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.cta.dark{background:var(--ink)}
+.cta.ghost{background:var(--sand);color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr 1.12fr;gap:28px;align-items:center;margin-bottom:36px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+h1{font-family:Georgia,serif;font-size:clamp(32px,4vw,50px);line-height:1.08;letter-spacing:-.02em;margin-bottom:14px}
+h2{font-family:Georgia,serif;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin-bottom:8px}
+.lead{color:var(--muted);font-size:15px;margin-bottom:22px}
+.hero-img{border-radius:20px;overflow:hidden;border:1px solid var(--border);box-shadow:0 16px 40px rgba(34,31,28,.1);aspect-ratio:16/10}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:44px}
+@media(max-width:740px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px}
+.kpi strong{display:block;font-family:Georgia,serif;font-size:26px;color:var(--terra)}
+.kpi span{font-size:12px;color:var(--muted)}
+.section{margin-bottom:50px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px}
+.lbl{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:14px 0 8px}
+.lbl:first-of-type{margin-top:0}
+input[type=range]{width:100%;accent-color:var(--terra);margin:6px 0 12px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg.c3{grid-template-columns:repeat(3,1fr)}
+.seg.c5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:600px){.seg,.seg.c5{grid-template-columns:1fr 1fr}}
+.seg button{padding:11px 8px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-weight:600;font-size:12px;cursor:pointer}
+.seg button small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.seg button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg button.active small{color:#D6CCC2}
+.addons{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px}
+@media(max-width:560px){.addons{grid-template-columns:1fr}}
+.chk{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);font-size:12px;cursor:pointer;font-weight:600}
+.chk input{accent-color:var(--terra);width:15px;height:15px}
+.chk.on{border-color:var(--terra);background:#FFF4EF}
+.chk span{display:flex;align-items:center;gap:8px}
+.chk em{font-style:normal;color:var(--terra);font-weight:700;white-space:nowrap}
+.bar-row{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;font-size:13px;margin:11px 0}
+.track{height:12px;background:var(--sand);border-radius:999px;overflow:hidden}
+.fill{height:100%;border-radius:999px;transition:width .25s}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+@media(max-width:700px){.timeline{grid-template-columns:1fr 1fr}}
+.step{background:var(--sand);border-radius:14px;padding:16px}
+.step b{color:var(--terra);font-size:12px}
+.step strong{display:block;font-size:14px;margin:4px 0}
+.step p{font-size:12px;color:var(--muted)}
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:760px){.cases{grid-template-columns:1fr}}
+.case{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px}
+.case .meta{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;font-size:12px}
+.pill{background:var(--sand);padding:4px 10px;border-radius:999px;font-weight:600}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:18px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--border)}
+th{background:var(--sand);font-size:12px}
+tr:last-child td{border-bottom:none}
+details{background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 18px;margin-bottom:10px}
+summary{font-weight:700;font-size:14px;cursor:pointer}
+details p{margin-top:8px;font-size:13px;color:var(--muted)}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;padding:14px 20px;border-radius:12px;font-weight:600;display:none;z-index:50}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../index.html">← В портфолио</a> РемСтрой 360 · архитектурный ремонт + расширенный калькулятор по типам жилья + 8 опций + кейсы объектов</div>
+<div class="wrap">
+  <header>
+    <div class="logo">РемСтрой<span>360</span></div>
+    <nav>
+      <a href="#calc">Калькулятор</a>
+      <a href="#rooms">По комнатам</a>
+      <a href="#cases">Сданные объекты</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="cta" href="#calc">Бесплатный замер</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Тихий, продуманный ремонт с фиксированной сметой в договоре</h1>
+      <p class="lead">Сдаём квартиры «под тапочки» с гарантией 3 года и страховкой ответственности перед соседями. Еженедельные видеоотчёты прораба, поэтапная оплата после приёмки и своя комплектация со скидкой 15%.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="cta" href="#calc">Рассчитать смету →</a>
+        <a class="cta ghost" href="#cases">Смотреть объекты</a>
+      </div>
+    </div>
+    <div class="hero-img"><img src="../assets/remstroy.jpg" alt="Интерьер после ремонта РемСтрой 360"></div>
+  </section>
+
+  <div class="kpis">
+    <div class="kpi"><strong>184</strong><span>сданных объекта с 2019</span></div>
+    <div class="kpi"><strong>3 года</strong><span>гарантия по договору</span></div>
+    <div class="kpi"><strong>0 ₽</strong><span>скрытых доплат к смете</span></div>
+    <div class="kpi"><strong>−15%</strong><span>скидка у поставщиков плитки/света</span></div>
+  </div>
+
+  <section class="section">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div style="background:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden">
+        <img src="../assets/remstroy_kitchen.png" alt="Скандинавская кухня-гостиная" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">
+        <div style="padding:14px 18px"><strong>Кухня-гостиная · 48 м²</strong><p style="font-size:12px;color:var(--muted);margin-top:4px">Фасады из светлого дуба, каменный остров и тёплый терракотовый акцент.</p></div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden">
+        <img src="../assets/remstroy.jpg" alt="Скандинавская гостиная после ремонта" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">
+        <div style="padding:14px 18px"><strong>Жилая зона · 64 м²</strong><p style="font-size:12px;color:var(--muted);margin-top:4px">Теневые потолки, инженерия Rehau и трековое освещение.</p></div>
+      </div>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden">
+        <img src="../assets/remstroy_bath.jpg" alt="Ванная комната с микроцементом" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block">
+        <div style="padding:14px 18px"><strong>Санузел с микроцементом</strong><p style="font-size:12px;color:var(--muted);margin-top:4px">Бесшовное покрытие, тёплый пол и встроенный тропический душ.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calc">
+    <h2>Детальный калькулятор бюджета</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:18px">Учитывает тип объекта, площадь, число санузлов, класс ремонта и 8 инженерных опций.</p>
+    <div class="grid">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <strong style="font-family:Georgia,serif;font-size:20px">Площадь квартиры</strong>
+          <strong style="font-size:26px;color:var(--terra)" id="areaLbl">68 м²</strong>
+        </div>
+        <input type="range" id="areaRange" min="25" max="180" value="68">
+
+        <span class="lbl">1. Тип недвижимости</span>
+        <div class="seg c3" id="typeSeg">
+          <button class="active" data-mult="1" data-name="Новостройка">Новостройка<small>базовый коэф.</small></button>
+          <button data-mult="1.18" data-name="Вторичка">Вторичка<small>демонтаж +18%</small></button>
+          <button data-mult="1.25" data-name="Загородный дом">Загородный дом<small>инженерия +25%</small></button>
+        </div>
+
+        <span class="lbl">2. Комнатность и планировка</span>
+        <div class="seg c5" id="roomSeg">
+          <button data-area="32">Студия</button>
+          <button data-area="44">1-комн.</button>
+          <button class="active" data-area="68">2-комн.</button>
+          <button data-area="92">3-комн.</button>
+          <button data-area="130">4-комн.+</button>
+        </div>
+
+        <span class="lbl">3. Уровень ремонта</span>
+        <div class="seg" id="tierSeg">
+          <button data-rate="9800" data-mat="3800" data-days="32">Косметический<small>9 800 ₽/м²</small></button>
+          <button class="active" data-rate="16800" data-mat="6200" data-days="56">Капитальный<small>16 800 ₽/м²</small></button>
+          <button data-rate="21500" data-mat="7800" data-days="68">Евроремонт<small>21 500 ₽/м²</small></button>
+          <button data-rate="26900" data-mat="9800" data-days="86">Дизайнерский<small>26 900 ₽/м²</small></button>
+        </div>
+
+        <span class="lbl">4. Количество санузлов</span>
+        <div class="seg c3" id="bathSeg">
+          <button class="active" data-b="0">1 санузел<small>в базе</small></button>
+          <button data-b="68000">2 санузла<small>+68 000 ₽</small></button>
+          <button data-b="128000">3 санузла<small>+128 000 ₽</small></button>
+        </div>
+
+        <span class="lbl">5. Дополнительные инженерные опции</span>
+        <div class="addons" id="addonBox">
+          <label class="chk on"><span><input type="checkbox" data-val="42000" checked> Замена электрики (щит ABB)</span><em>+42 000 ₽</em></label>
+          <label class="chk"><span><input type="checkbox" data-val="36000"> Коллекторная сантехника</span><em>+36 000 ₽</em></label>
+          <label class="chk"><span><input type="checkbox" data-val="28000"> Тёплый пол (3 зоны)</span><em>+28 000 ₽</em></label>
+          <label class="chk"><span><input type="checkbox" data-val="38000"> Шумоизоляция стен/пола</span><em>+38 000 ₽</em></label>
+          <label class="chk"><span><input type="checkbox" data-val="54000"> Система «Умный дом»</span><em>+54 000 ₽</em></label>
+          <label class="chk"><span><input type="checkbox" data-val="85000"> Полный дизайн-проект (3D)</span><em>+85 000 ₽</em></label>
+          <label class="chk"><span><input type="checkbox" data-val="22000"> Клининг + вывоз мусора</span><em>+22 000 ₽</em></label>
+          <label class="chk"><span><input type="checkbox" data-val="34000"> Теневые потолки и треки</span><em>+34 000 ₽</em></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong style="font-family:Georgia,serif;font-size:22px">Структура бюджета</strong>
+        <p style="font-size:13px;color:var(--muted);margin:6px 0 18px" id="metaLine">Новостройка · 68 м² · Капитальный · 1 санузел</p>
+        <div class="bar-row"><span>Черновые работы</span><div class="track"><div class="fill" id="f1" style="width:34%;background:var(--ink)"></div></div><strong id="b1">—</strong></div>
+        <div class="bar-row"><span>Чистовая отделка</span><div class="track"><div class="fill" id="f2" style="width:28%;background:var(--terra)"></div></div><strong id="b2">—</strong></div>
+        <div class="bar-row"><span>Инженерия и опции</span><div class="track"><div class="fill" id="f3" style="width:22%;background:#8B5E3C"></div></div><strong id="b3">—</strong></div>
+        <div class="bar-row"><span>Черновые материалы</span><div class="track"><div class="fill" id="f4" style="width:16%;background:#B5A48B"></div></div><strong id="b4">—</strong></div>
+
+        <div style="margin-top:20px;background:var(--bg);border:2px solid var(--terra);border-radius:16px;padding:20px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>Цена за 1 м² (работы + материалы)</span><b id="perM2">—</b></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:6px 0"><span>Срок сдачи по договору</span><b id="daysLbl">—</b></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>Платёж по этапам (4 транша)</span><b id="tranche">—</b></div>
+          <div style="font-size:36px;font-weight:800;font-family:Georgia,serif;color:var(--ink);margin:12px 0" id="grand">—</div>
+          <button class="cta" style="width:100%;justify-content:center" onclick="showToast()">Скачать PDF-смету и вызвать инженера →</button>
+        </div>
+
+        <div style="margin-top:16px;padding:14px;border-radius:12px;background:var(--sand);font-size:12px">
+          <b>Экономия на комплектации:</b> <span id="saveAmt" style="color:var(--terra);font-weight:700">—</span> за счёт наших партнёрских скидок −15% на плитку, сантехнику и свет.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rooms">
+    <h2>Пример сметы по помещениям (для выбранной площади)</h2>
+    <div class="table-wrap"><table id="roomTbl"></table></div>
+  </section>
+
+  <section class="section">
+    <h2>Этапы и график оплаты (без предоплаты 100%)</h2>
+    <div class="timeline">
+      <div class="step"><b>Транш 1 · 25%</b><strong>Замер и черновые</strong><p>Демонтаж, перегородки, стяжка пола, штукатурка по маякам.</p></div>
+      <div class="step"><b>Транш 2 · 25%</b><strong>Инженерия</strong><p>Разводка электрики, коллектор водоснабжения, трассы кондиционеров.</p></div>
+      <div class="step"><b>Транш 3 · 25%</b><strong>Предчистовая</strong><p>Шпаклёвка, плитка, подготовка под покраску, шумоизоляция.</p></div>
+      <div class="step"><b>Транш 4 · 25%</b><strong>Финиш и ключи</strong><p>Покраска, полы, двери, свет, клининг и подписание акта приёмки.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="cases">
+    <h2>Недавно сданные объекты</h2>
+    <div class="cases">
+      <div class="case"><strong>ЖК «Символ» · 2-комн. квартира</strong><div class="meta"><span class="pill">64 м²</span><span class="pill">Евроремонт</span><span class="pill">58 дней</span><span class="pill" style="color:var(--terra)">1 740 000 ₽</span></div><p style="font-size:13px;color:var(--muted)">Теневые потолки, микроцемент в санузле, коллекторная разводка Rehau, трековый свет. Экономия на материалах — 184 000 ₽.</p></div>
+      <div class="case"><strong>ЖК «Остров» · 3-комн. квартира</strong><div class="meta"><span class="pill">96 м²</span><span class="pill">Дизайнерский</span><span class="pill">92 дня</span><span class="pill" style="color:var(--terra)">3 420 000 ₽</span></div><p style="font-size:13px;color:var(--muted)">Вторичка с полной перепланировкой, шумоизоляция по кругу, тёплый пол и «умный дом» на Алисе.</p></div>
+      <div class="case"><strong>КП «Истра Парк» · Коттедж</strong><div class="meta"><span class="pill">145 м²</span><span class="pill">Капитальный</span><span class="pill">110 дней</span><span class="pill" style="color:var(--terra)">4 180 000 ₽</span></div><p style="font-size:13px;color:var(--muted)">Котельная под ключ, лестница из дуба, инженерная доска, 3 санузла с душевыми трапами.</p></div>
+      <div class="case"><strong>ЖК «Сердце Столицы» · Студия</strong><div class="meta"><span class="pill">34 м²</span><span class="pill">Косметический</span><span class="pill">29 дней</span><span class="pill" style="color:var(--terra)">495 000 ₽</span></div><p style="font-size:13px;color:var(--muted)">Быстрая подготовка под аренду с закупкой и сборкой кухни. Окупаемость ремонта — 14 месяцев.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>Частые вопросы</h2>
+    <details open><summary>Может ли цена вырасти во время ремонта?</summary><p>Нет. Смета фиксируется в приложении к договору после лазерного замера. Изменить сумму можно только по вашему письменному запросу на дополнительные работы.</p></details>
+    <details><summary>Кто закупает и поднимает черновые материалы?</summary><p>Мы полностью берём логистику на себя: закупаем по оптовым ценам (скидка до 15%), организуем доставку, подъём и вынос мусора, прикладываем все чеки.</p></details>
+    <details><summary>Есть ли штраф за просрочку сдачи?</summary><p>Да, в договоре прописана неустойка 0.5% от стоимости работ за каждый день задержки. За 2025–2026 годы 97% объектов сданы точно в срок.</p></details>
+  </section>
+</div>
+<div class="toast" id="toast">PDF-смета сформирована! Инженер свяжется для уточнения времени замера.</div>
+<script>
+let area=68, rate=16800, matRate=6200, days=56, typeMult=1, typeName='Новостройка', bathAdd=0;
+const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+function upd(){
+  let addons=0;
+  document.querySelectorAll('#addonBox input:checked').forEach(ch=>addons+=+ch.dataset.val);
+  const work=area*rate*typeMult;
+  const mat=area*matRate;
+  const eng=addons+bathAdd;
+  const total=work+mat+eng;
+  const p1=work*0.52, p2=work*0.48;
+  document.getElementById('areaLbl').textContent=area+' м²';
+  document.getElementById('grand').textContent=fmt(total);
+  document.getElementById('perM2').textContent=fmt(total/area)+'/м²';
+  document.getElementById('tranche').textContent=fmt(total/4);
+  document.getElementById('b1').textContent=fmt(p1);
+  document.getElementById('b2').textContent=fmt(p2);
+  document.getElementById('b3').textContent=fmt(eng);
+  document.getElementById('b4').textContent=fmt(mat);
+  document.getElementById('f1').style.width=Math.round(p1/total*100)+'%';
+  document.getElementById('f2').style.width=Math.round(p2/total*100)+'%';
+  document.getElementById('f3').style.width=Math.round(eng/total*100)+'%';
+  document.getElementById('f4').style.width=Math.round(mat/total*100)+'%';
+  document.getElementById('daysLbl').textContent='~'+Math.round(days*(0.55+area/125)*typeMult)+' дней';
+  document.getElementById('saveAmt').textContent=fmt(mat*0.18+work*0.04);
+  document.getElementById('metaLine').textContent=`${typeName} · ${area} м² · ${(bathAdd?Math.round(bathAdd/64000)+1:1)} санузел(а)`;
+  const rooms=[['Кухня-гостиная',0.32],['Спальня / детская',0.28],['Санузел(ы)',0.22],['Коридор и лоджия',0.18]];
+  document.getElementById('roomTbl').innerHTML='<thead><tr><th>Помещение</th><th>Ориентир. площадь</th><th>Доля бюджета</th><th>Сумма</th></tr></thead><tbody>'+rooms.map(([n,k])=>`<tr><td><b>${n}</b></td><td>${Math.round(area*k)} м²</td><td>${Math.round(k*100)}%</td><td><b>${fmt(total*k)}</b></td></tr>`).join('')+'</tbody>';
+}
+document.getElementById('areaRange').oninput=e=>{area=+e.target.value;upd();};
+function bindSeg(id,cb){document.querySelectorAll(id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll(id+' button').forEach(x=>x.classList.remove('active'));b.classList.add('active');cb(b);upd();});}
+bindSeg('#typeSeg',b=>{typeMult=+b.dataset.mult;typeName=b.dataset.name;});
+bindSeg('#roomSeg',b=>{area=+b.dataset.area;document.getElementById('areaRange').value=area;});
+bindSeg('#tierSeg',b=>{rate=+b.dataset.rate;matRate=+b.dataset.mat;days=+b.dataset.days;});
+bindSeg('#bathSeg',b=>{bathAdd=+b.dataset.b;});
+document.querySelectorAll('#addonBox .chk input').forEach(ch=>ch.onchange=()=>{ch.closest('.chk').classList.toggle('on',ch.checked);upd();});
+function showToast(){const t=document.getElementById('toast');t.style.display='block';clearTimeout(window._t);window._t=setTimeout(()=>t.style.display='none',3200);}
+upd();
+</script>
+</body>
+</html>

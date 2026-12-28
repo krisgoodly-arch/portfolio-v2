@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>АвтоЛидер СТО — Премиальный автосервис, детейлинг и онлайн-запись</title>
+<style>
+:root{--bg:#0E1116;--card:#171B22;--card2:#1E242E;--ink:#F8FAFC;--muted:#94A3B8;--red:#E63946;--green:#10B981;--border:#262C36}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.bar{background:var(--red);color:#fff;font-size:12px;text-align:center;padding:8px 16px;font-weight:700}
+.bar a{color:#FFE5E7;text-decoration:none;margin-right:10px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px 80px}
+header{display:flex;justify-content:space-between;align-items:center;height:76px;border-bottom:1px solid var(--border);gap:14px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.logo span{color:var(--red)}
+nav{display:flex;gap:18px;font-size:13px;font-weight:600;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none}
+.hero{position:relative;border-radius:24px;overflow:hidden;margin:24px 0 28px;min-height:400px;display:flex;align-items:flex-end;border:1px solid var(--border)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5)}
+.hero-in{position:relative;padding:40px;max-width:720px;background:linear-gradient(90deg,rgba(14,17,22,.92),rgba(14,17,22,.15))}
+h1{font-size:clamp(30px,4.4vw,50px);font-weight:900;line-height:1.02;letter-spacing:-.03em;margin-bottom:12px;text-transform:uppercase}
+h2{font-size:clamp(22px,2.8vw,30px);font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.btn{background:var(--red);color:#fff;border:none;border-radius:10px;padding:13px 22px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:44px}
+@media(max-width:720px){.gauges{grid-template-columns:1fr}}
+.gcard{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;display:flex;align-items:center;gap:16px}
+.section{margin-bottom:50px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px}
+.lbl{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:14px 0 8px}
+.lbl:first-of-type{margin-top:0}
+select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:#fff;font-size:13px}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.seg.c4{grid-template-columns:repeat(4,1fr)}
+.seg.c3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:640px){.seg,.seg.c4{grid-template-columns:1fr 1fr}}
+.opt{padding:10px 8px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:#fff;font-size:12px;font-weight:600;cursor:pointer;text-align:center}
+.opt small{display:block;color:var(--muted);font-size:10px;margin-top:2px;font-weight:500}
+.opt.active{background:var(--red);border-color:var(--red)}
+.opt.active small{color:#FFE5E7}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(max-width:600px){.svc-grid{grid-template-columns:1fr}}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 13px;border-radius:10px;border:1px solid var(--border);background:var(--bg);cursor:pointer;font-size:12px}
+.svc small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.svc.active{border-color:var(--red);background:#241418}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.slot{padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:#fff;font-weight:700;cursor:pointer;font-size:13px}
+.slot.active{background:var(--red);border-color:var(--red)}
+.slot:disabled{opacity:.35;cursor:not-allowed}
+.packs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:960px){.packs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.packs{grid-template-columns:1fr}}
+.pack{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.pack.pop{border:2px solid var(--red);background:#1D1418}
+.pack ul{list-style:none;font-size:12px;color:#CBD5E1;display:grid;gap:6px}
+.pack li::before{content:"✓ ";color:var(--red);font-weight:900}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:18px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--border)}
+th{background:var(--card2);font-size:12px;color:#CBD5E1}
+tr:last-child td{border-bottom:none}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.reviews{grid-template-columns:1fr}}
+.rev{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;font-size:13px}
+.rev b{display:block;margin-top:10px}
+.rev small{color:var(--muted);font-size:11px}
+details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;font-size:14px;cursor:pointer}
+details p{margin-top:8px;font-size:13px;color:var(--muted)}
+.toast{position:fixed;right:20px;bottom:20px;background:#fff;color:var(--bg);padding:14px 20px;border-radius:12px;font-weight:800;display:none;z-index:50}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../index.html">← В портфолио</a> АВТОЛИДЕР СТО · авто-премиум + 5 классов кузова + 8 услуг + пакеты детейлинга + расписание боксов</div>
+<div class="wrap">
+  <header>
+    <div class="logo">АВТО<span>ЛИДЕР</span></div>
+    <nav>
+      <a href="#packs">Пакеты</a>
+      <a href="#book">Калькулятор и запись</a>
+      <a href="#compare">Сравнение покрытий</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span style="color:var(--muted);font-size:12px">09:00–21:00 · 6 подъёмников</span>
+  </header>
+
+  <section class="hero">
+    <img src="../assets/autoleader.jpg" alt="Детейлинг студия АвтоЛидер">
+    <div class="hero-in">
+      <h1>ТО, ремонт и детейлинг с записью в бокс за 1 минуту</h1>
+      <p style="color:#CBD5E1;margin-bottom:20px;font-size:15px">Фиксированная цена по классу и марке авто, фотоотчёт из ремзоны каждые 2 часа, официальная гарантия 12 месяцев на работы и до 5 лет на плёнку PPF.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="#book">Подобрать услуги и время →</a>
+        <a class="btn ghost" href="#packs">Готовые комплексы</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="gauges">
+    <div class="gcard"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#262C36" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="#E63946" stroke-width="6" stroke-dasharray="152 164" stroke-linecap="round" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">94%</text></svg><div><strong>Срок в день</strong><div style="color:var(--muted);font-size:12px">выдача авто без задержек</div></div></div>
+    <div class="gcard"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#262C36" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="#10B981" stroke-width="6" stroke-dasharray="160 164" stroke-linecap="round" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">4.9</text></svg><div><strong>Рейтинг 4.9/5</strong><div style="color:var(--muted);font-size:12px">по 610 отзывам на Картах</div></div></div>
+    <div class="gcard"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#262C36" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="#38BDF8" stroke-width="6" stroke-dasharray="118 164" stroke-linecap="round" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">4/6</text></svg><div><strong>Боксы свободны</strong><div style="color:var(--muted);font-size:12px">есть окна на сегодня и завтра</div></div></div>
+  </div>
+
+  <section class="section">
+    <h2>Галерея работ студии</h2>
+    <p class="sub">Реальные зоны работы: полиуретановая броня PPF, полировка 9H и детейлинг-химчистка салона.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden"><img src="../assets/autoleader.jpg" alt="Детейлинг-бокс" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block"><div style="padding:14px"><strong>6 чистых боксов</strong><div style="font-size:12px;color:var(--muted)">Студийный свет и контроль пыли</div></div></div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden"><img src="../assets/autoleader_ppf.jpg" alt="Оклейка плёнкой PPF" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block"><div style="padding:14px"><strong>Оклейка PPF 200 мкм</strong><div style="font-size:12px;color:var(--muted)">Безопасный подворот без швов</div></div></div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden"><img src="../assets/autoleader_interior.jpg" alt="Химчистка и защита кожи" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block"><div style="padding:14px"><strong>Уход за салоном и кожей</strong><div style="font-size:12px;color:var(--muted)">Матовый финиш без жирного блеска</div></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="packs">
+    <h2>Готовые комплексы ухода и ТО</h2>
+    <p class="sub">Нажмите «Выбрать», чтобы сразу загрузить пакет в калькулятор записи ниже.</p>
+    <div class="packs">
+      <div class="pack"><div><strong style="font-size:17px">Экспресс ТО</strong><div style="font-size:24px;font-weight:900;color:var(--red);margin:6px 0">от 6 900 ₽</div><ul><li>Масло + 3 фильтра</li><li>Осмотр ходовой (24 точки)</li><li>Долив жидкостей</li><li>Сброс сервисного интервала</li></ul></div><button class="btn ghost" onclick="applyPack(['to'])">Выбрать</button></div>
+      <div class="pack"><div><strong style="font-size:17px">Блеск и защита</strong><div style="font-size:24px;font-weight:900;color:var(--red);margin:6px 0">от 19 800 ₽</div><ul><li>2-фазная детейлинг-мойка</li><li>Восстановительная полировка</li><li>Керамика 2 слоя (9H)</li><li>Антидождь на лобовое</li></ul></div><button class="btn ghost" onclick="applyPack(['polish','rain'])">Выбрать</button></div>
+      <div class="pack pop"><div><span style="font-size:11px;color:var(--red);font-weight:800">ХИТ СЕЗОНА</span><br><strong style="font-size:17px">Броня «Зоны риска»</strong><div style="font-size:24px;font-weight:900;color:var(--red);margin:6px 0">от 52 000 ₽</div><ul><li>Полиуретан PPF 200 мкм</li><li>Капот, бампер, крылья, фары</li><li>Зеркала и зона под ручками</li><li>Гарантия 5 лет от пожелтения</li></ul></div><button class="btn" onclick="applyPack(['ppf'])">Выбрать</button></div>
+      <div class="pack"><div><strong style="font-size:17px">Полная свежесть</strong><div style="font-size:24px;font-weight:900;color:var(--red);margin:6px 0">от 26 900 ₽</div><ul><li>Химчистка салона с паром</li><li>Очистка и крем для кожи</li><li>Озонация кондиционера</li><li>Антихром / полировка фар</li></ul></div><button class="btn ghost" onclick="applyPack(['clean','leather'])">Выбрать</button></div>
+    </div>
+  </section>
+
+  <section class="section" id="book">
+    <h2>Калькулятор и онлайн-бронь бокса</h2>
+    <p class="sub">Выберите класс кузова, марку, нужные услуги (можно несколько), дату, мастера и удобное окно.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="lbl">1. Класс автомобиля</span>
+        <div class="seg" id="clsSeg">
+          <button class="opt" data-m="0.95">Купе<small>−5%</small></button>
+          <button class="opt active" data-m="1">Седан<small>база</small></button>
+          <button class="opt" data-m="1.15">Кроссовер<small>+15%</small></button>
+          <button class="opt" data-m="1.28">Внедорожник<small>+28%</small></button>
+          <button class="opt" data-m="1.32">Минивэн<small>+32%</small></button>
+        </div>
+
+        <span class="lbl">2. Сегмент марки</span>
+        <select id="brand">
+          <option value="1">Kia / Hyundai / VW / Skoda / Haval / Chery</option>
+          <option value="1.15">Toyota / Mazda / Nissan / Volvo / Zeekr</option>
+          <option value="1.35">BMW / Mercedes-Benz / Audi / Lexus / Porsche</option>
+        </select>
+
+        <span class="lbl">3. Выберите услуги (можно несколько)</span>
+        <div class="svc-grid" id="svcList">
+          <div class="svc active" data-id="to" data-p="6900" data-m="60"><div><strong>Плановое ТО</strong><small>масло + 3 фильтра · 60 мин</small></div><b>6 900 ₽</b></div>
+          <div class="svc" data-id="diag" data-p="2800" data-m="40"><div><strong>Компьютерная диагностика</strong><small>все блоки + отчёт · 40 мин</small></div><b>2 800 ₽</b></div>
+          <div class="svc" data-id="brakes" data-p="4500" data-m="50"><div><strong>Замена передних колодок</strong><small>чистка направляющих · 50 мин</small></div><b>4 500 ₽</b></div>
+          <div class="svc" data-id="polish" data-p="16900" data-m="240"><div><strong>Полировка + керамика 9H</strong><small>2 слоя, защита 2 года · 4 ч</small></div><b>16 900 ₽</b></div>
+          <div class="svc" data-id="ppf" data-p="52000" data-m="480"><div><strong>Бронеплёнка PPF (зоны)</strong><small>полиуретан 200 мкм · 1 день</small></div><b>52 000 ₽</b></div>
+          <div class="svc" data-id="clean" data-p="12900" data-m="210"><div><strong>Детейлинг-химчистка салона</strong><small>полный разбор, пар · 3.5 ч</small></div><b>12 900 ₽</b></div>
+          <div class="svc" data-id="rain" data-p="2900" data-m="35"><div><strong>Антидождь (полусфера)</strong><small>гидрофоб на 9 мес. · 35 мин</small></div><b>2 900 ₽</b></div>
+          <div class="svc" data-id="leather" data-p="14000" data-m="180"><div><strong>Реставрация и защита кожи</strong><small>удаление потёртостей · 3 ч</small></div><b>14 000 ₽</b></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="lbl">4. Дата визита</span>
+        <div class="seg c4" id="daySeg">
+          <button class="opt active">Сегодня</button>
+          <button class="opt">Завтра</button>
+          <button class="opt">Послезавтра</button>
+          <button class="opt">В выходные</button>
+        </div>
+
+        <span class="lbl">5. Свободные окна</span>
+        <div class="slots">
+          <button class="slot active">10:00</button>
+          <button class="slot">12:00</button>
+          <button class="slot" disabled>14:00 (занято)</button>
+          <button class="slot">15:30</button>
+          <button class="slot">17:30</button>
+          <button class="slot">19:00</button>
+        </div>
+
+        <span class="lbl">6. Мастер-приёмщик</span>
+        <div class="seg c3" id="masterSeg">
+          <button class="opt active">Артём<small>слесарный</small></button>
+          <button class="opt">Илья<small>детейлинг</small></button>
+          <button class="opt">Любой<small>быстрее</small></button>
+        </div>
+
+        <div style="margin:20px 0 14px;padding:18px;border-radius:14px;background:var(--bg);border:1px solid var(--border)">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>Выбрано услуг</span><b id="cntLbl">1</b></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px"><span>Скидка за комплекс (от 2 услуг −7%)</span><b style="color:var(--green)" id="discLbl">0 ₽</b></div>
+          <div style="font-size:36px;font-weight:900;color:var(--red);margin:10px 0 4px" id="tot">6 900 ₽</div>
+          <div style="font-size:12px;color:#CBD5E1" id="meta">Время: ~60 мин · Сегодня, 10:00 · мастер Артём</div>
+        </div>
+        <button class="btn" style="width:100%" onclick="go()">Забронировать подъёмник →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compare">
+    <h2>Сравнение защитных покрытий кузова</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Покрытие</th><th>Срок службы</th><th>Защита от сколов</th><th>Гидрофоб</th><th>Стоимость (седан)</th></tr></thead>
+        <tbody>
+          <tr><td><b>Твёрдый воск</b></td><td>2–3 месяца</td><td>Нет</td><td>Средний</td><td>3 900 ₽</td></tr>
+          <tr><td><b>Керамика 9H (2 слоя)</b></td><td>1.5–2 года</td><td>От мелкой паутины</td><td>Максимальный</td><td>16 900 ₽</td></tr>
+          <tr><td><b>Жидкое стекло + керамика</b></td><td>2.5–3 года</td><td>От химии и реагентов</td><td>Максимальный</td><td>24 500 ₽</td></tr>
+          <tr><td><b>Полиуретан PPF 200 мкм</b></td><td><b>5–7 лет</b></td><td><b>От камней и притёртостей</b></td><td>Самовосстановление</td><td>52 000 ₽</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Отзывы клиентов</h2>
+    <div class="reviews">
+      <div class="rev">«Оклеил BMW X5 в полиуретан PPF зоны риска. Швов вообще не видно, сделали ровно за 1 день и скидывали фото каждые 2 часа.»<b>Дмитрий К.</b><small>BMW X5 · Яндекс Карты</small></div>
+      <div class="rev">«Прохожу ТО третий год подряд. Нравится прозрачный прайс: всегда заранее знаешь сумму и не навязывают лишнюю замену узлов.»<b>Ольга Т.</b><small>Toyota RAV4 · 2ГИС</small></div>
+      <div class="rev">«Химчистка с паром и крем для кожи — салон после 4 лет пробега выглядит как из автосалона. Рекомендую мастера Илью.»<b>Сергей Н.</b><small>Mercedes E-Class · Google</small></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>Частые вопросы</h2>
+    <details open><summary>Сохраняется ли дилерская гарантия при прохождении ТО?</summary><p>Да, мы используем сертифицированные расходники и ставим отметку в сервисной книжке. На основании закона «О защите прав потребителей» гарантия производителя сохраняется.</p></details>
+    <details><summary>Какую плёнку PPF вы используете?</summary><p>Работаем с оригинальными полиуретановыми плёнками Llumar и SunTek толщиной 200 мкм с верхним самовосстанавливающимся слоем (top coat).</p></details>
+    <details><summary>Можно ли привезти свои запчасти?</summary><p>Да, но гарантия в этом случае распространяется только на выполненную работу. При заказе у нас действует гарантия 12 месяцев и на запчасть, и на установку.</p></details>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let clsMult=1, day='Сегодня', master='Артём';
+const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+function calc(){
+  const brandMult=+document.getElementById('brand').value;
+  let s=0,min=0,cnt=0;
+  document.querySelectorAll('.svc.active').forEach(x=>{s+=+x.dataset.p;min+=+x.dataset.m;cnt++;});
+  const raw=s*brandMult*clsMult;
+  const disc=cnt>=2?raw*0.07:0;
+  const final=Math.round((raw-disc)/100)*100;
+  document.getElementById('cntLbl').textContent=cnt;
+  document.getElementById('discLbl').textContent=disc?('−'+fmt(disc)):'0 ₽';
+  document.getElementById('tot').textContent=fmt(final);
+  document.getElementById('meta').textContent=`Время: ~${min} мин · ${day}, ${document.querySelector('.slot.active').textContent} · мастер ${master}`;
+}
+function applyPack(ids){
+  document.querySelectorAll('.svc').forEach(x=>x.classList.toggle('active',ids.includes(x.dataset.id)));
+  calc(); document.getElementById('book').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('brand').onchange=calc;
+document.querySelectorAll('#clsSeg .opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#clsSeg .opt').forEach(x=>x.classList.remove('active'));b.classList.add('active');clsMult=+b.dataset.m;calc();});
+document.querySelectorAll('#daySeg .opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#daySeg .opt').forEach(x=>x.classList.remove('active'));b.classList.add('active');day=b.textContent;calc();});
+document.querySelectorAll('#masterSeg .opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#masterSeg .opt').forEach(x=>x.classList.remove('active'));b.classList.add('active');master=b.firstChild.textContent;calc();});
+document.querySelectorAll('.svc').forEach(x=>x.onclick=()=>{x.classList.toggle('active');if(!document.querySelector('.svc.active'))x.classList.add('active');calc();});
+document.querySelectorAll('.slot:not(:disabled)').forEach(x=>x.onclick=()=>{document.querySelectorAll('.slot').forEach(y=>y.classList.remove('active'));x.classList.add('active');calc();});
+function go(){const t=document.getElementById('toast');t.textContent=`Бокс забронирован: ${day}, ${document.querySelector('.slot.active').textContent} · ${document.getElementById('tot').textContent}`;t.style.display='block';setTimeout(()=>t.style.display='none',3200);}
+calc();
+</script>
+</body>
+</html>

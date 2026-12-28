@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ЗаявкаБот — Telegram-бот, сценарии, ROI-калькулятор и мини-CRM</title>
+<style>
+:root{--bg:#F1F6FC;--card:#FFFFFF;--ink:#0F172A;--muted:#64748B;--tg:#229ED9;--indigo:#172554;--emerald:#10B981;--amber:#F59E0B;--border:#DCE6F2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.bar{background:var(--indigo);color:#fff;font-size:12px;text-align:center;padding:8px 14px;font-weight:500}
+.bar a{color:#7DD3FC;font-weight:700;text-decoration:none;margin-right:10px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 80px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--indigo)}
+.logo svg{width:34px;height:34px}
+h2{font-size:22px;color:var(--indigo);margin-bottom:8px;letter-spacing:-.02em}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px}
+.kpi small{color:var(--muted);font-size:12px;display:block;margin-bottom:4px}
+.kpi strong{font-size:26px;letter-spacing:-.03em;color:var(--indigo)}
+.kpi em{font-style:normal;font-size:12px;font-weight:700;color:var(--emerald);margin-left:6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+.tab.active{background:var(--tg);color:#fff;border-color:var(--tg)}
+.grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:start;margin-bottom:32px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:0 6px 24px rgba(15,23,42,.04)}
+.tg-head{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tg-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#229ED9,#1D4ED8);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.chat{display:flex;flex-direction:column;gap:10px;min-height:250px;max-height:310px;overflow:auto;padding:14px 12px;background:linear-gradient(180deg,#E8F3FC 0%,#F4F9FE 100%);border-radius:14px;margin:12px 0}
+.msg{padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.4;max-width:86%;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.bot{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.usr{background:#229ED9;color:#fff;align-self:flex-end;border-bottom-right-radius:4px;font-weight:500}
+.kb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:520px){.kb{grid-template-columns:1fr}}
+.btn{padding:10px;border-radius:10px;border:1px solid var(--border);background:#F8FBFF;color:var(--indigo);font-size:12px;font-weight:600;cursor:pointer}
+.btn:hover{background:#E0F2FE;border-color:var(--tg)}
+.btn.primary{background:var(--tg);color:#fff;border-color:var(--tg);padding:10px 18px;border-radius:999px}
+.int-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+@media(max-width:760px){.int-grid{grid-template-columns:repeat(2,1fr)}}
+.ichk{display:flex;align-items:center;gap:6px;padding:9px 10px;border-radius:10px;border:1px solid var(--border);font-size:12px;font-weight:600;cursor:pointer;background:#F8FBFF}
+.ichk.on{background:#E0F2FE;border-color:var(--tg);color:var(--indigo)}
+.frow{display:grid;grid-template-columns:120px 1fr 56px;align-items:center;gap:10px;margin:9px 0;font-size:13px}
+.ftrack{height:18px;background:#EFF4FA;border-radius:999px;overflow:hidden}
+.ffill{height:100%;border-radius:999px;transition:width .4s ease}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:left}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.st{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;border:none}
+.st.new{background:#E0F2FE;color:#075985}
+.st.work{background:#FEF3C7;color:#92400E}
+.st.paid{background:#DCFCE7;color:#166534}
+.roi-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}
+@media(max-width:860px){.roi-grid{grid-template-columns:1fr}}
+input[type=range]{width:100%;accent-color:var(--tg);margin:6px 0 14px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0 36px}
+@media(max-width:820px){.plans{grid-template-columns:1fr}}
+.plan{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px}
+.plan.top{border:2px solid var(--tg);background:#F8FCFF}
+.plan ul{list-style:none;font-size:12px;color:var(--muted);margin-top:10px;display:grid;gap:6px}
+.plan li::before{content:"✓ ";color:var(--tg);font-weight:900}
+details{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;font-size:14px;cursor:pointer}
+details p{margin-top:8px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../index.html">← В портфолио</a> ЗаявкаБот · 4 нишевых сценария + переключаемые интеграции + ROI-калькулятор + живая мини-CRM + CSV</div>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#229ED9"/><path d="M25.5 11.2 8.7 17.7c-1.1.4-1.1 1-.2 1.3l4.3 1.3 10-6.3c.5-.3.9-.1.5.2l-8.1 7.3-.3 4.3c.4 0 .6-.2.9-.4l2.1-2 4.3 3.2c.8.4 1.4.2 1.6-.7l2.8-13.3c.3-1.1-.4-1.6-1.1-1.5Z" fill="#fff"/></svg>
+      ЗаявкаБот Analytics
+    </div>
+    <button class="btn primary" onclick="downloadCsv()">Скачать базу заявок (.CSV) ↓</button>
+  </header>
+
+  <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:20px;background:#fff;border:1px solid var(--border);border-radius:22px;overflow:hidden;margin-bottom:22px;align-items:center">
+    <div style="padding:28px"><span style="display:inline-block;padding:5px 11px;border-radius:999px;background:#E0F2FE;color:#0369A1;font-size:11px;font-weight:700;margin-bottom:10px">aiogram 3 · PostgreSQL · amoCRM</span><h1 style="font-size:clamp(24px,3.2vw,34px);line-height:1.1;color:var(--indigo);margin-bottom:8px">Автоприём заявок 24/7 прямо в Telegram с воронкой и CRM</h1><p style="font-size:14px;color:var(--muted)">Бот отвечает за 0.4 секунды, считает смету, сохраняет лид в базу и сразу уведомляет менеджера.</p></div>
+    <img src="../assets/zayavkabot_hero.png" alt="Telegram-бот и CRM на смартфоне" style="width:100%;height:100%;max-height:260px;object-fit:cover;display:block">
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><small>Обработано диалогов</small><strong id="kDiag">210</strong><em>+18%</em></div>
+    <div class="kpi"><small>Заявок в CRM</small><strong id="kLeads">68</strong><em id="kCr">32% CR</em></div>
+    <div class="kpi"><small>Средний ответ бота</small><strong>0.4 сек</strong><em>24/7</em></div>
+    <div class="kpi"><small>Выручка из канала</small><strong id="kRev">842 000 ₽</strong><em>май</em></div>
+  </div>
+
+  <div class="tabs" id="scenTabs">
+    <button class="tab active" data-s="studio">🌐 Веб-студия / IT</button>
+    <button class="tab" data-s="clinic">🦷 Стоматология</button>
+    <button class="tab" data-s="auto">🚗 Автосервис</button>
+    <button class="tab" data-s="repair">🏠 Ремонт квартир</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="tg-head">
+        <div class="tg-av">ЗБ</div>
+        <div><strong style="font-size:14px" id="botName">@zayavka_crm_bot</strong><div style="font-size:11px;color:var(--emerald)">● бот активен · aiogram 3 + PostgreSQL</div></div>
+      </div>
+      <div class="chat" id="chat"></div>
+      <div class="kb" id="kb"></div>
+      <div style="margin-top:12px">
+        <div style="font-size:11px;font-weight:700;color:var(--muted)">Активные интеграции (включайте/выключайте):</div>
+        <div class="int-grid" id="intBox">
+          <label class="ichk on"><input type="checkbox" checked> amoCRM</label>
+          <label class="ichk on"><input type="checkbox" checked> Google Sheets</label>
+          <label class="ichk"><input type="checkbox"> Битрикс24</label>
+          <label class="ichk"><input type="checkbox"> ЮKassa</label>
+          <label class="ichk on"><input type="checkbox" checked> Чат отдела</label>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:18px">
+      <div class="card">
+        <strong style="font-size:15px">Воронка конверсии Telegram-канала</strong>
+        <div id="funnel" style="margin-top:8px"></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <strong style="font-size:15px">Последние заявки (клик на статус — смена)</strong>
+          <input id="searchLead" placeholder="Поиск клиента..." style="padding:6px 10px;border-radius:8px;border:1px solid var(--border);font-size:12px">
+        </div>
+        <div style="overflow-x:auto">
+          <table><thead><tr><th>#</th><th>Клиент</th><th>Услуга</th><th>Сумма</th><th>Статус</th></tr></thead><tbody id="rows"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:28px">
+    <h2>Калькулятор окупаемости (ROI) Telegram-бота</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Посчитайте, сколько дополнительной выручки принесёт быстрый ответ 24/7 вместо потери ночных и выходных заявок.</p>
+    <div class="roi-grid">
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span>Входящих обращений в месяц</span><b id="rLeadsLbl">180</b></div>
+        <input type="range" id="rLeads" min="30" max="600" value="180">
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span>Средний чек услуги</span><b id="rCheckLbl">18 000 ₽</b></div>
+        <input type="range" id="rCheck" min="3000" max="80000" step="1000" value="18000">
+        <div style="display:flex;justify-content:space-between;font-size:13px"><span>Текущая конверсия в оплату</span><b id="rCrLbl">12%</b></div>
+        <input type="range" id="rCr" min="4" max="35" value="12">
+      </div>
+      <div style="background:var(--bg);border:2px solid var(--tg);border-radius:16px;padding:20px">
+        <div style="font-size:12px;color:var(--muted)">Прирост выручки с ботом (+35% к конверсии за счёт ответа за 0.4 с)</div>
+        <div style="font-size:34px;font-weight:900;color:var(--indigo);margin:6px 0" id="rGain">+136 080 ₽/мес</div>
+        <div style="font-size:12px;color:var(--emerald);font-weight:700" id="rPayback">Окупаемость разработки (8 450–25 000 ₽): ~4 дня</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:28px">
+    <h2>Архитектура интеграций (как работает под капотом)</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Заявка проходит весь путь от сообщения клиента до сделки в CRM и уведомления менеджеру за 0.4 секунды.</p>
+    <svg viewBox="0 0 920 140" style="width:100%;height:auto;display:block" aria-label="Схема работы Telegram-бота">
+      <rect x="10" y="30" width="160" height="80" rx="16" fill="#E0F2FE" stroke="#229ED9" stroke-width="2"/>
+      <text x="90" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#172554">Клиент в TG</text>
+      <text x="90" y="86" text-anchor="middle" font-size="11" fill="#475569">Кнопка / вопрос 24/7</text>
+      <path d="M174 70 H230" stroke="#229ED9" stroke-width="3" marker-end="url(#ar)"/>
+      <rect x="234" y="30" width="176" height="80" rx="16" fill="#172554"/>
+      <text x="322" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">aiogram 3 + FastAPI</text>
+      <text x="322" y="86" text-anchor="middle" font-size="11" fill="#7DD3FC">Сценарии и расчёт</text>
+      <path d="M414 70 H470" stroke="#229ED9" stroke-width="3" marker-end="url(#ar)"/>
+      <rect x="474" y="30" width="170" height="80" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+      <text x="559" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#065F46">PostgreSQL + CRM</text>
+      <text x="559" y="86" text-anchor="middle" font-size="11" fill="#047857">amoCRM / Битрикс24</text>
+      <path d="M648 70 H704" stroke="#229ED9" stroke-width="3" marker-end="url(#ar)"/>
+      <rect x="708" y="30" width="200" height="80" rx="16" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+      <text x="808" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#92400E">Отдел продаж</text>
+      <text x="808" y="86" text-anchor="middle" font-size="11" fill="#B45309">Push + Google Таблица + CSV</text>
+      <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#229ED9"/></marker></defs>
+    </svg>
+  </div>
+
+  <h2>Тарифы разработки Telegram-бота</h2>
+  <div class="plans">
+    <div class="plan"><strong>Старт (заявки)</strong><div style="font-size:26px;font-weight:900;color:var(--indigo);margin:6px 0">8 450 ₽</div><div style="font-size:12px;color:var(--muted)">срок: 3–5 дней</div><ul><li>До 8 команд и меню</li><li>Сбор контакта и анкеты</li><li>Уведомления в чат менеджеров</li><li>Запись в Google Таблицы</li></ul></div>
+    <div class="plan top"><span style="font-size:11px;color:var(--tg);font-weight:800">ПОПУЛЯРНЫЙ</span><br><strong>Бизнес + CRM</strong><div style="font-size:26px;font-weight:900;color:var(--indigo);margin:6px 0">24 900 ₽</div><div style="font-size:12px;color:var(--muted)">срок: 7–10 дней</div><ul><li>Сценарии и калькулятор внутри</li><li>Интеграция amoCRM / Битрикс24</li><li>База PostgreSQL + админ-панель</li><li>Выгрузка лидов в CSV / Excel</li></ul></div>
+    <div class="plan"><strong>AI-бот + оплаты</strong><div style="font-size:26px;font-weight:900;color:var(--indigo);margin:6px 0">48 000 ₽</div><div style="font-size:12px;color:var(--muted)">срок: 12–16 дней</div><ul><li>Подключение RAG по базе знаний</li><li>Онлайн-оплата ЮKassa / СБП</li><li>Рассылки и напоминания о визите</li><li>Деплой в Docker + SLA 30 дней</li></ul></div>
+  </div>
+
+  <details open><summary>Можно ли менять тексты и цены в боте без программиста?</summary><p>Да, все тексты, прайс и кнопки выносятся в Google Таблицу или лёгкую веб-админку. Меняете ячейку — бот сразу обновляется.</p></details>
+  <details><summary>Чей сервер нужен для работы 24/7?</summary><p>Бот разворачивается на вашем VPS (от 300 ₽/мес, Timeweb / Selectel / Beget) в Docker-контейнере. Все доступы и исходный код остаются у вас.</p></details>
+</div>
+<script>
+const scenarios={
+  studio:{name:'@zayavka_crm_bot',hello:'Привет! Помогу рассчитать стоимость проекта и передам заявку менеджеру. Выберите направление 👇',opts:[['🌐 Лендинг под ключ',15600],['🤖 Telegram-бот',8450],['⚡ AI / RAG-поиск',16900]]},
+  clinic:{name:'@smilepro_clinic_bot',hello:'Здравствуйте! Запишу на бесплатную 3D-КТ или посчитаю имплантацию за 20 секунд 👇',opts:[['🦷 Консультация + КТ',0],['💎 Имплант Osstem',53000],['✨ Профгигиена',4900]]},
+  auto:{name:'@autoleader_sto_bot',hello:'Привет! Подберу свободный бокс на сегодня и зафиксирую цену ТО по марке авто 👇',opts:[['🛢️ Плановое ТО',6900],['🔍 Диагностика',2800],['🛡️ Плёнка PPF',52000]]},
+  repair:{name:'@remstroy_calc_bot',hello:'Добрый день! Пришлю ориентировочную смету ремонта и запишу на бесплатный замер 👇',opts:[['🎨 Косметический',480000],['🧱 Капитальный',1140000],['✨ Дизайнерский',1980000]]}
+};
+let curScen='studio', diag=210, leadCnt=68, rev=842000, nextId=1050;
+const statuses=['Новая','В работе','Оплачено'];
+const leads=[
+  {id:1046,name:'АвтоЛидер СТО',svc:'Лендинг под ключ',price:15600,st:'В работе'},
+  {id:1047,name:'Улыбка ПРО',svc:'RAG-ассистент',price:16900,st:'Новая'},
+  {id:1048,name:'ПромСнаб Опт',svc:'Telegram-бот',price:8450,st:'Оплачено'},
+  {id:1049,name:'РемСтрой 360',svc:'Бот + CRM',price:24900,st:'В работе'},
+];
+const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+function loadScen(k){
+  curScen=k; const s=scenarios[k];
+  document.getElementById('botName').textContent=s.name;
+  document.getElementById('chat').innerHTML=`<div class="msg bot">${s.hello}</div>`;
+  document.getElementById('kb').innerHTML=s.opts.map(([lbl,p])=>`<button class="btn" onclick="pick('${lbl}',${p})">${lbl}</button>`).join('');
+}
+function activeInts(){const arr=[];document.querySelectorAll('#intBox input:checked').forEach(ch=>arr.push(ch.parentElement.textContent.trim()));return arr.length?arr.join(', '):'PostgreSQL';}
+function pick(svc,price){
+  diag++; leadCnt++; rev+=price;
+  const c=document.getElementById('chat');
+  c.innerHTML+=`<div class="msg usr">${svc}</div><div class="msg bot">Принято! Оценка: <b>${price?fmt(price):'Бесплатно'}</b>. Заявка #${nextId} отправлена в: <b>${activeInts()}</b> ✓</div>`;
+  c.scrollTop=c.scrollHeight;
+  leads.unshift({id:nextId++,name:'Лид из TG (Демо)',svc,price,st:'Новая'});
+  render();
+}
+function cycleSt(id){
+  const l=leads.find(x=>x.id===id); if(!l)return;
+  l.st=statuses[(statuses.indexOf(l.st)+1)%statuses.length];
+  render();
+}
+function render(){
+  document.getElementById('kDiag').textContent=diag;
+  document.getElementById('kLeads').textContent=leadCnt;
+  document.getElementById('kCr').textContent=Math.round(leadCnt/diag*100)+'% CR';
+  document.getElementById('kRev').textContent=fmt(rev);
+  const fData=[['Клики / старт',640,'#93C5FD',100],['Диалоги',diag,'#38BDF8',Math.min(100,diag/6.4)],['Заявки',leadCnt,'#229ED9',Math.min(100,leadCnt/6.4*3.1)],['Оплачено',leads.filter(x=>x.st==='Оплачено').length+18,'#10B981',Math.min(100,32)]];
+  document.getElementById('funnel').innerHTML=fData.map(([l,v,c,w])=>`<div class="frow"><span>${l}</span><div class="ftrack"><div class="ffill" style="width:${w}%;background:${c}"></div></div><strong>${v}</strong></div>`).join('');
+  const q=document.getElementById('searchLead').value.trim().toLowerCase();
+  const list=leads.filter(l=>!q||l.name.toLowerCase().includes(q)||l.svc.toLowerCase().includes(q));
+  document.getElementById('rows').innerHTML=list.slice(0,6).map(l=>{
+    const cls=l.st==='Новая'?'new':l.st==='В работе'?'work':'paid';
+    return `<tr><td>${l.id}</td><td>${l.name}</td><td>${l.svc}</td><td><b>${fmt(l.price)}</b></td><td><button class="st ${cls}" onclick="cycleSt(${l.id})">${l.st}</button></td></tr>`;
+  }).join('');
+}
+function calcRoi(){
+  const l=+document.getElementById('rLeads').value, c=+document.getElementById('rCheck').value, cr=+document.getElementById('rCr').value/100;
+  document.getElementById('rLeadsLbl').textContent=l;
+  document.getElementById('rCheckLbl').textContent=fmt(c);
+  document.getElementById('rCrLbl').textContent=Math.round(cr*100)+'%';
+  const cur=l*cr*c, gain=cur*0.35;
+  document.getElementById('rGain').textContent='+'+fmt(gain)+'/мес';
+  const days=Math.max(2,Math.round(24900/(gain/30)));
+  document.getElementById('rPayback').textContent=`Окупаемость тарифа «Бизнес» (24 900 ₽): ~${days} дн.`;
+}
+document.querySelectorAll('#scenTabs .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#scenTabs .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');loadScen(b.dataset.s);});
+document.querySelectorAll('#intBox .ichk input').forEach(ch=>ch.onchange=()=>ch.parentElement.classList.toggle('on',ch.checked));
+document.getElementById('searchLead').oninput=render;
+['rLeads','rCheck','rCr'].forEach(id=>document.getElementById(id).oninput=calcRoi);
+function downloadCsv(){
+  const csv='\uFEFFID;Клиент;Услуга;Бюджет;Статус\n'+leads.map(l=>`${l.id};${l.name};${l.svc};${l.price};${l.st}`).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='telegram_leads.csv';a.click();
+}
+loadScen('studio'); render(); calcRoi();
+</script>
+</body>
+</html>
