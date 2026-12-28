@@ -47,6 +47,23 @@ details{background:#fff;border:1px solid var(--border);border-radius:12px;paddin
 summary{font-weight:700;font-size:14px;cursor:pointer}
 details p{margin-top:8px;font-size:13px;color:var(--muted)}
 .toast{position:fixed;right:20px;bottom:20px;background:var(--navy);color:#fff;padding:14px 20px;border-radius:12px;font-weight:600;display:none;z-index:50}
+.lmodal-bg{position:fixed;inset:0;background:rgba(15,41,66,.6);backdrop-filter:blur(5px);display:none;place-items:center;padding:18px;z-index:100}
+.lmodal-bg.open{display:grid}
+.lmodal{width:100%;max-width:480px;background:#fff;border:2px solid var(--navy);border-radius:20px;padding:28px;position:relative;box-shadow:0 24px 60px rgba(15,41,66,.28);color:var(--ink)}
+.lmodal h3{font-size:21px;font-weight:900;color:var(--navy);margin-bottom:6px}
+.lmodal .lsub{font-size:13px;color:var(--muted);margin-bottom:14px}
+.lmodal .lsum{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:12px;margin-bottom:16px}
+.lmodal .lrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.lmodal .lrow{grid-template-columns:1fr}}
+.lmodal label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin:0 0 4px}
+.lmodal input[type=text],.lmodal input[type=tel],.lmodal input[type=email]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);font-size:13px;color:var(--ink);margin-bottom:12px;outline:none}
+.lmodal input:focus{border-color:var(--navy);background:#fff}
+.lmodal .lchk{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:var(--muted);margin:2px 0 14px;font-weight:500}
+.lmodal .lchk input{accent-color:var(--navy);margin-top:2px}
+.lmodal .lx{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:#fff;color:var(--navy);font-size:18px;cursor:pointer;display:grid;place-items:center}
+.lmodal .lerr{color:#DC2626;font-size:12px;margin-bottom:10px;display:none;font-weight:600}
+.lmodal .lok{display:none;text-align:center;padding:12px 0}
+.lmodal .lok b{font-size:20px;color:var(--navy);display:block;margin:8px 0 6px}
 </style>
 </head>
 <body>
@@ -141,6 +158,33 @@ details p{margin-top:8px;font-size:13px;color:var(--muted)}
   <details><summary>Работаете ли вы с НДС?</summary><p>Да, все цены в каталоге уже включают НДС 20%. Итоговый НДС автоматически выделяется в калькуляторе КП и в счёте.</p></details>
 </div>
 <div class="toast" id="toast"></div>
+<div class="lmodal-bg" id="leadBg" onclick="if(event.target===this)closeLead()">
+  <div class="lmodal" role="dialog" aria-modal="true" aria-labelledby="lTitle">
+    <button class="lx" type="button" onclick="closeLead()" aria-label="Закрыть">×</button>
+    <div id="leadFormWrap">
+      <h3 id="lTitle">Запрос коммерческого предложения</h3>
+      <p class="lsub">Оставьте контакты — менеджер выставит счёт с НДС 20% и зарезервирует товар на складе.</p>
+      <div class="lsum" id="lSum"></div>
+      <form onsubmit="submitLead(event)">
+        <div class="lrow">
+          <div><label>Имя *</label><input id="lfName" type="text" placeholder="Сергей" required></div>
+          <div><label>Фамилия *</label><input id="lfLast" type="text" placeholder="Иванов" required></div>
+        </div>
+        <label>Номер телефона *</label><input id="lfPhone" type="tel" placeholder="+7 (999) 000-00-00" required>
+        <label>Email (для счёта и КП) *</label><input id="lfEmail" type="email" placeholder="zakupki@company.ru" required>
+        <label class="lchk"><input id="lfOk" type="checkbox" checked required> Согласен(на) на обработку персональных данных (152-ФЗ)</label>
+        <div class="lerr" id="lErr"></div>
+        <button class="btn" type="submit" style="margin-top:0">Отправить заявку в отдел продаж →</button>
+      </form>
+    </div>
+    <div class="lok" id="leadOk">
+      <div style="width:52px;height:52px;border-radius:50%;background:#ECFDF5;color:var(--green);display:grid;place-items:center;margin:0 auto;font-size:24px;font-weight:800">✓</div>
+      <b>Заявка на КП принята!</b>
+      <p style="font-size:13px;color:var(--muted)" id="lOkTxt"></p>
+      <button class="btn" type="button" style="margin-top:16px" onclick="closeLead()">Готово</button>
+    </div>
+  </div>
+</div>
 <script>
 const items=[
   {id:'PS-101',cat:'fast',name:'Саморез кровельный 4.8×35 (уп. 250 шт)',p:890,w:1.6,st:'140 уп.'},
@@ -201,7 +245,23 @@ document.getElementById('q').oninput=render;
 document.getElementById('shipSel').onchange=render;
 document.getElementById('paySel').onchange=render;
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3200);}
-function go(){toast('Заявка на КП '+document.getElementById('kpTot').textContent+' передана в Битрикс24!');}
+function go(){
+  document.getElementById('lSum').innerHTML=`<b>Итого КП:</b> ${document.getElementById('kpTot').textContent} · ${document.getElementById('kpSub').textContent}<br><b>Доставка:</b> ${document.getElementById('kpShip').textContent} · вес ${document.getElementById('kpWeight').textContent}`;
+  document.getElementById('leadFormWrap').style.display='block';
+  document.getElementById('leadOk').style.display='none';
+  document.getElementById('lErr').style.display='none';
+  document.getElementById('leadBg').classList.add('open');
+}
+function closeLead(){document.getElementById('leadBg').classList.remove('open');}
+function submitLead(e){
+  e.preventDefault();
+  const n=document.getElementById('lfName').value.trim(), l=document.getElementById('lfLast').value.trim(), ph=document.getElementById('lfPhone').value.trim(), em=document.getElementById('lfEmail').value.trim();
+  if(ph.replace(/\D/g,'').length<10){const er=document.getElementById('lErr');er.textContent='Введите корректный номер телефона';er.style.display='block';return;}
+  document.getElementById('leadFormWrap').style.display='none';
+  document.getElementById('lOkTxt').innerHTML=`Спасибо, <b>${n} ${l}</b>! Заявка #${Math.floor(4040+Math.random()*890)} передана в Битрикс24.<br>Счёт и КП направим на <b>${em}</b> и свяжемся по <b>${ph}</b>.`;
+  document.getElementById('leadOk').style.display='block';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLead();});
 function downloadKp(){
   const t=getTotals();
   const csv='\uFEFFАртикул;Наименование;Кол-во;Цена;Сумма\n'+t.csvRows.join('\n')+`\nИТОГО с учётом скидки и доставки;;;;${Math.round(t.total)}`;

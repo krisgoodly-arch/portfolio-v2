@@ -93,6 +93,23 @@ summary{font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
 details p{margin-top:10px;font-size:13px;color:var(--muted)}
 .cookie{position:fixed;left:20px;right:20px;bottom:16px;max-width:780px;margin:0 auto;background:var(--ink);color:#fff;padding:14px 18px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;z-index:40}
 .toast{position:fixed;right:20px;bottom:84px;background:var(--teal);color:#fff;padding:14px 20px;border-radius:14px;font-weight:700;display:none;z-index:50;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.lmodal-bg{position:fixed;inset:0;background:rgba(16,34,33,.58);backdrop-filter:blur(5px);display:none;place-items:center;padding:18px;z-index:100}
+.lmodal-bg.open{display:grid}
+.lmodal{width:100%;max-width:480px;background:#fff;border:1px solid var(--border);border-radius:24px;padding:28px;position:relative;box-shadow:0 24px 60px rgba(16,34,33,.25);color:var(--ink)}
+.lmodal h3{font-size:22px;letter-spacing:-.02em;margin-bottom:6px;color:var(--teal)}
+.lmodal .lsub{font-size:13px;color:var(--muted);margin-bottom:14px}
+.lmodal .lsum{background:var(--mint);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:12px;margin-bottom:16px;color:var(--ink)}
+.lmodal .lrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.lmodal .lrow{grid-template-columns:1fr}}
+.lmodal label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin:0 0 4px}
+.lmodal input[type=text],.lmodal input[type=tel],.lmodal input[type=email]{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--border);background:var(--mint2);font-size:13px;color:var(--ink);margin-bottom:12px;outline:none}
+.lmodal input:focus{border-color:var(--teal);background:#fff}
+.lmodal .lchk{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:var(--muted);margin:2px 0 14px;font-weight:500}
+.lmodal .lchk input{accent-color:var(--teal);margin-top:2px}
+.lmodal .lx{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:#fff;color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center}
+.lmodal .lerr{color:var(--coral);font-size:12px;margin-bottom:10px;display:none;font-weight:600}
+.lmodal .lok{display:none;text-align:center;padding:12px 0}
+.lmodal .lok b{font-size:20px;color:var(--teal);display:block;margin:8px 0 6px}
 </style>
 </head>
 <body>
@@ -305,6 +322,33 @@ details p{margin-top:10px;font-size:13px;color:var(--muted)}
   <div style="display:flex;gap:8px"><button class="cta" onclick="ck('Принято')">Принять</button><button class="cta" style="background:#334155" onclick="ck('Только необходимые')">Только необходимые</button></div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="lmodal-bg" id="leadBg" onclick="if(event.target===this)closeLead()">
+  <div class="lmodal" role="dialog" aria-modal="true" aria-labelledby="lTitle">
+    <button class="lx" type="button" onclick="closeLead()" aria-label="Закрыть">×</button>
+    <div id="leadFormWrap">
+      <h3 id="lTitle">Зафиксировать смету</h3>
+      <p class="lsub">Оставьте контакты — администратор закрепит цену, врача и бесплатное 3D-КТ.</p>
+      <div class="lsum" id="lSum"></div>
+      <form onsubmit="submitLead(event)">
+        <div class="lrow">
+          <div><label>Имя *</label><input id="lfName" type="text" placeholder="Анна" required></div>
+          <div><label>Фамилия *</label><input id="lfLast" type="text" placeholder="Смирнова" required></div>
+        </div>
+        <label>Номер телефона *</label><input id="lfPhone" type="tel" placeholder="+7 (999) 000-00-00" required>
+        <label>Email *</label><input id="lfEmail" type="email" placeholder="anna@mail.ru" required>
+        <label class="lchk"><input id="lfOk" type="checkbox" checked required> Согласен(на) на обработку персональных данных (152-ФЗ)</label>
+        <div class="lerr" id="lErr"></div>
+        <button class="cta coral" type="submit" style="width:100%;justify-content:center">Отправить заявку →</button>
+      </form>
+    </div>
+    <div class="lok" id="leadOk">
+      <div style="width:52px;height:52px;border-radius:50%;background:var(--mint);color:var(--teal);display:grid;place-items:center;margin:0 auto;font-size:24px;font-weight:800">✓</div>
+      <b>Заявка принята!</b>
+      <p style="font-size:13px;color:var(--muted)" id="lOkTxt"></p>
+      <button class="cta" type="button" style="margin-top:16px" onclick="closeLead()">Готово</button>
+    </div>
+  </div>
+</div>
 
 <script>
 let arch='Верхняя', q=1, p=39000, sysName='Osstem', a=14000, months=12, payDisc=0, doc='А. Морозов';
@@ -360,7 +404,23 @@ function selectSys(val){document.querySelectorAll('#sOpts .opt').forEach(b=>{if(
 function pickDoc(el,name){document.querySelectorAll('.doc-card').forEach(x=>x.classList.remove('active'));el.classList.add('active');doc=name;upd();toast('Закреплён врач: '+name);}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(window._t);window._t=setTimeout(()=>t.style.display='none',3200);}
 function ck(s){document.getElementById('cb').style.display='none';toast('Настройка cookie сохранена: '+s);}
-function book(){toast(`Смета ${document.getElementById('tot').textContent} зафиксирована · врач ${doc}!`);}
+function book(){
+  document.getElementById('lSum').innerHTML=`<b>Ваш расчёт:</b> ${sysName} · ${arch} · врач ${doc}<br><b>Итого:</b> ${document.getElementById('tot').textContent} (${document.getElementById('mo').textContent})`;
+  document.getElementById('leadFormWrap').style.display='block';
+  document.getElementById('leadOk').style.display='none';
+  document.getElementById('lErr').style.display='none';
+  document.getElementById('leadBg').classList.add('open');
+}
+function closeLead(){document.getElementById('leadBg').classList.remove('open');}
+function submitLead(e){
+  e.preventDefault();
+  const n=document.getElementById('lfName').value.trim(), l=document.getElementById('lfLast').value.trim(), ph=document.getElementById('lfPhone').value.trim(), em=document.getElementById('lfEmail').value.trim();
+  if(ph.replace(/\D/g,'').length<10){const er=document.getElementById('lErr');er.textContent='Введите корректный номер телефона';er.style.display='block';return;}
+  document.getElementById('leadFormWrap').style.display='none';
+  document.getElementById('lOkTxt').innerHTML=`Спасибо, <b>${n} ${l}</b>! Заявка #${Math.floor(1040+Math.random()*890)} зафиксирована.<br>Отправим смету на <b>${em}</b> и позвоним на <b>${ph}</b>.`;
+  document.getElementById('leadOk').style.display='block';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLead();});
 renderPrice('imp'); upd();
 </script>
 </body>
